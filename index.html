@@ -13,9 +13,13 @@
 </head>
 <body>
 
+  <!-- Лёгкий снежный фон -->
+  <div class="snow" aria-hidden="true"></div>
+
   <!-- ЭКРАН 1 -->
   <section class="screen screen-one" id="screen-one">
     <div class="paper">
+      <div class="star" aria-hidden="true">✦</div>
       <p class="hand">Мама, папа, привет.</p>
       <p class="lead">Мы думали, что вам подарить, и появилась такая идея...</p>
       <button class="open-button" id="openGift">Открыть подарок</button>
@@ -25,6 +29,7 @@
   <!-- ЭКРАН 2 -->
   <section class="screen screen-two is-hidden" id="screen-two">
     <div class="paper">
+      <div class="star" aria-hidden="true">✦</div>
       <p class="lead">Мы решили подарить вам два дня и две ночи, чтобы уехать вдвоём. А куда и когда — выбираете вы сами.</p>
       <p class="hint">(Листайте дальше — я всё расписал.)</p>
     </div>
@@ -50,30 +55,110 @@
         Мне кажется, вам подойдёт любой из вариантов — главное, чтобы вы были вдвоём и никуда не спешили.
       </p>
 
-      <div class="divider"></div>
+      <div class="ornament" aria-hidden="true">
+        <span></span><i>✦</i><span></span>
+      </div>
 
       <h3>Три идеи, если нужно вдохновение</h3>
       <p class="note">(Но если у вас есть своя — тем лучше.)</p>
 
       <div class="ideas">
+
+        <!-- Идея 1 -->
         <article class="idea">
-          <div class="idea-image city-image"></div>
-          <h4>Другой город</h4>
-          <p>Старинные улицы, кафе, музеи. Владимир, Ярославль, Нижний Новгород — или любой другой город, куда давно хотелось.</p>
+          <div class="idea-head">
+            <h4>Другой город</h4>
+            <div class="idea-controls">
+              <button class="idea-arrow" data-dir="-1" aria-label="Предыдущее фото">←</button>
+              <button class="idea-arrow" data-dir="1" aria-label="Следующее фото">→</button>
+            </div>
+          </div>
+          <p class="idea-text">Старинные улицы, кафе, музеи. Владимир, Ярославль, Нижний Новгород — или любой другой город, куда давно хотелось.</p>
+
+          <div class="idea-carousel">
+            <div class="idea-track">
+              <figure class="idea-slide">
+                <div class="idea-image city-nn"></div>
+                <figcaption>Нижний Новгород</figcaption>
+              </figure>
+              <figure class="idea-slide">
+                <div class="idea-image city-vladimir"></div>
+                <figcaption>Владимир</figcaption>
+              </figure>
+              <figure class="idea-slide">
+                <div class="idea-image city-yaroslavl"></div>
+                <figcaption>Ярославль</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="idea-dots" aria-hidden="true"></div>
         </article>
+
+        <!-- Идея 2 -->
         <article class="idea">
-          <div class="idea-image house-image"></div>
-          <h4>Домик за городом</h4>
-          <p>Тишина, природа, баня или горячий чан. Неспешные завтраки и вечера без планов.</p>
+          <div class="idea-head">
+            <h4>Домик за городом</h4>
+            <div class="idea-controls">
+              <button class="idea-arrow" data-dir="-1" aria-label="Предыдущее фото">←</button>
+              <button class="idea-arrow" data-dir="1" aria-label="Следующее фото">→</button>
+            </div>
+          </div>
+          <p class="idea-text">Тишина, природа, баня или горячий чан. Неспешные завтраки и вечера без планов.</p>
+
+          <div class="idea-carousel">
+            <div class="idea-track">
+              <figure class="idea-slide">
+                <div class="idea-image house-1"></div>
+                <figcaption>Дом в лесу</figcaption>
+              </figure>
+              <figure class="idea-slide">
+                <div class="idea-image house-2"></div>
+                <figcaption>С баней и чаном</figcaption>
+              </figure>
+              <figure class="idea-slide">
+                <div class="idea-image house-3"></div>
+                <figcaption>У воды</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="idea-dots" aria-hidden="true"></div>
         </article>
+
+        <!-- Идея 3 -->
         <article class="idea">
-          <div class="idea-image hotel-image"></div>
-          <h4>Загородный отель</h4>
-          <p>Красивый номер, ресторан, бассейн или SPA. Всё уже готово, никаких бытовых хлопот.</p>
+          <div class="idea-head">
+            <h4>Загородный отель</h4>
+            <div class="idea-controls">
+              <button class="idea-arrow" data-dir="-1" aria-label="Предыдущее фото">←</button>
+              <button class="idea-arrow" data-dir="1" aria-label="Следующее фото">→</button>
+            </div>
+          </div>
+          <p class="idea-text">Красивый номер, ресторан, бассейн или SPA. Всё уже готово, никаких бытовых хлопот.</p>
+
+          <div class="idea-carousel">
+            <div class="idea-track">
+              <figure class="idea-slide">
+                <div class="idea-image hotel-1"></div>
+                <figcaption>Номер</figcaption>
+              </figure>
+              <figure class="idea-slide">
+                <div class="idea-image hotel-2"></div>
+                <figcaption>SPA и бассейн</figcaption>
+              </figure>
+              <figure class="idea-slide">
+                <div class="idea-image hotel-3"></div>
+                <figcaption>Территория</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="idea-dots" aria-hidden="true"></div>
         </article>
+
       </div>
 
-      <div class="divider"></div>
+      <div class="ornament" aria-hidden="true">
+        <span></span><i>✦</i><span></span>
+      </div>
 
       <h3>Как это работает</h3>
       <p class="body-text">
