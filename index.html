@@ -13,16 +13,66 @@
 </head>
 <body>
 
-  <!-- Лёгкий снежный фон -->
-  <div class="snow" aria-hidden="true"></div>
+  <!-- Снег: три слоя с разной скоростью -->
+  <div class="snow snow-back" aria-hidden="true"></div>
+  <div class="snow snow-mid" aria-hidden="true"></div>
+  <div class="snow snow-front" aria-hidden="true"></div>
+
+  <!-- Гирлянда по верху -->
+  <div class="garland" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
 
   <!-- ЭКРАН 1 -->
   <section class="screen screen-one" id="screen-one">
-    <div class="paper">
+    <div class="paper paper-one">
+
+      <!-- Ёлка в углу -->
+      <svg class="tree" viewBox="0 0 120 180" aria-hidden="true">
+        <g fill="none" stroke="#2f3a2c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M60 12 L44 44 L52 44 L36 74 L46 74 L28 108 L44 108 L22 146 L98 146 L76 108 L92 108 L74 74 L84 74 L68 44 L76 44 Z"/>
+          <path d="M60 146 L60 168"/>
+          <path d="M48 168 L72 168"/>
+        </g>
+        <g fill="#c2a45a">
+          <circle cx="60" cy="34" r="2.2"/>
+          <circle cx="48" cy="62" r="2"/>
+          <circle cx="72" cy="62" r="2"/>
+          <circle cx="40" cy="94" r="2.2"/>
+          <circle cx="80" cy="94" r="2.2"/>
+          <circle cx="60" cy="86" r="1.8"/>
+          <circle cx="34" cy="128" r="2"/>
+          <circle cx="86" cy="128" r="2"/>
+          <circle cx="60" cy="120" r="2"/>
+        </g>
+        <g fill="#c2a45a">
+          <path d="M60 6 L62 12 L68 12 L63 16 L65 22 L60 18 L55 22 L57 16 L52 12 L58 12 Z"/>
+        </g>
+      </svg>
+
       <div class="star" aria-hidden="true">✦</div>
       <p class="hand">Мама, папа, привет.</p>
       <p class="lead">Мы думали, что вам подарить, и появилась такая идея...</p>
-      <button class="open-button" id="openGift">Открыть подарок</button>
+
+      <!-- Подарок-кнопка -->
+      <button class="gift-button" id="openGift" aria-label="Открыть подарок">
+        <svg class="gift-svg" viewBox="0 0 160 140" aria-hidden="true">
+          <!-- коробка -->
+          <rect x="28" y="56" width="104" height="66" rx="4" fill="#3f5138"/>
+          <rect x="28" y="56" width="104" height="18" rx="4" fill="#34452e"/>
+          <!-- лента вертикальная -->
+          <rect x="72" y="56" width="16" height="66" fill="#c2a45a"/>
+          <!-- лента горизонтальная -->
+          <rect x="28" y="78" width="104" height="10" fill="#c2a45a"/>
+          <!-- бант -->
+          <path d="M80 56 C64 40, 44 44, 52 58 C58 66, 72 62, 80 56 Z" fill="#c2a45a"/>
+          <path d="M80 56 C96 40, 116 44, 108 58 C102 66, 88 62, 80 56 Z" fill="#c2a45a"/>
+          <circle cx="80" cy="56" r="6" fill="#e0c47c"/>
+        </svg>
+        <span class="gift-label">Открыть подарок</span>
+      </button>
     </div>
   </section>
 
@@ -64,7 +114,6 @@
 
       <div class="ideas">
 
-        <!-- Идея 1 -->
         <article class="idea">
           <div class="idea-head">
             <h4>Другой город</h4>
@@ -74,27 +123,16 @@
             </div>
           </div>
           <p class="idea-text">Старинные улицы, кафе, музеи. Владимир, Ярославль, Нижний Новгород — или любой другой город, куда давно хотелось.</p>
-
           <div class="idea-carousel">
             <div class="idea-track">
-              <figure class="idea-slide">
-                <div class="idea-image city-nn"></div>
-                <figcaption>Нижний Новгород</figcaption>
-              </figure>
-              <figure class="idea-slide">
-                <div class="idea-image city-vladimir"></div>
-                <figcaption>Владимир</figcaption>
-              </figure>
-              <figure class="idea-slide">
-                <div class="idea-image city-yaroslavl"></div>
-                <figcaption>Ярославль</figcaption>
-              </figure>
+              <figure class="idea-slide"><div class="idea-image city-nn"></div><figcaption>Нижний Новгород</figcaption></figure>
+              <figure class="idea-slide"><div class="idea-image city-vladimir"></div><figcaption>Владимир</figcaption></figure>
+              <figure class="idea-slide"><div class="idea-image city-yaroslavl"></div><figcaption>Ярославль</figcaption></figure>
             </div>
           </div>
           <div class="idea-dots" aria-hidden="true"></div>
         </article>
 
-        <!-- Идея 2 -->
         <article class="idea">
           <div class="idea-head">
             <h4>Домик за городом</h4>
@@ -104,27 +142,16 @@
             </div>
           </div>
           <p class="idea-text">Тишина, природа, баня или горячий чан. Неспешные завтраки и вечера без планов.</p>
-
           <div class="idea-carousel">
             <div class="idea-track">
-              <figure class="idea-slide">
-                <div class="idea-image house-1"></div>
-                <figcaption>Дом в лесу</figcaption>
-              </figure>
-              <figure class="idea-slide">
-                <div class="idea-image house-2"></div>
-                <figcaption>С баней и чаном</figcaption>
-              </figure>
-              <figure class="idea-slide">
-                <div class="idea-image house-3"></div>
-                <figcaption>У воды</figcaption>
-              </figure>
+              <figure class="idea-slide"><div class="idea-image house-1"></div><figcaption>Дом в лесу</figcaption></figure>
+              <figure class="idea-slide"><div class="idea-image house-2"></div><figcaption>С баней и чаном</figcaption></figure>
+              <figure class="idea-slide"><div class="idea-image house-3"></div><figcaption>У воды</figcaption></figure>
             </div>
           </div>
           <div class="idea-dots" aria-hidden="true"></div>
         </article>
 
-        <!-- Идея 3 -->
         <article class="idea">
           <div class="idea-head">
             <h4>Загородный отель</h4>
@@ -134,21 +161,11 @@
             </div>
           </div>
           <p class="idea-text">Красивый номер, ресторан, бассейн или SPA. Всё уже готово, никаких бытовых хлопот.</p>
-
           <div class="idea-carousel">
             <div class="idea-track">
-              <figure class="idea-slide">
-                <div class="idea-image hotel-1"></div>
-                <figcaption>Номер</figcaption>
-              </figure>
-              <figure class="idea-slide">
-                <div class="idea-image hotel-2"></div>
-                <figcaption>SPA и бассейн</figcaption>
-              </figure>
-              <figure class="idea-slide">
-                <div class="idea-image hotel-3"></div>
-                <figcaption>Территория</figcaption>
-              </figure>
+              <figure class="idea-slide"><div class="idea-image hotel-1"></div><figcaption>Номер</figcaption></figure>
+              <figure class="idea-slide"><div class="idea-image hotel-2"></div><figcaption>SPA и бассейн</figcaption></figure>
+              <figure class="idea-slide"><div class="idea-image hotel-3"></div><figcaption>Территория</figcaption></figure>
             </div>
           </div>
           <div class="idea-dots" aria-hidden="true"></div>
