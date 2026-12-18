@@ -16,37 +16,95 @@ body {
   overflow-x: hidden;
 }
 
-/* Лёгкий снежный фон */
+/* ===== СНЕГ: три слоя, контрастный, реально падает ===== */
 .snow {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background-image:
-    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,.9), transparent 60%),
-    radial-gradient(1.2px 1.2px at 28% 42%, rgba(255,255,255,.8), transparent 60%),
-    radial-gradient(1.6px 1.6px at 46% 12%, rgba(255,255,255,.85), transparent 60%),
-    radial-gradient(1.2px 1.2px at 64% 28%, rgba(255,255,255,.75), transparent 60%),
-    radial-gradient(1.5px 1.5px at 82% 16%, rgba(255,255,255,.8), transparent 60%),
-    radial-gradient(1.1px 1.1px at 18% 72%, rgba(255,255,255,.7), transparent 60%),
-    radial-gradient(1.4px 1.4px at 38% 84%, rgba(255,255,255,.75), transparent 60%),
-    radial-gradient(1.2px 1.2px at 58% 66%, rgba(255,255,255,.7), transparent 60%),
-    radial-gradient(1.5px 1.5px at 76% 78%, rgba(255,255,255,.75), transparent 60%),
-    radial-gradient(1.1px 1.1px at 90% 52%, rgba(255,255,255,.7), transparent 60%);
-  opacity: .55;
-  animation: snowfall 14s linear infinite;
 }
 
-@keyframes snowfall {
-  0%   { transform: translateY(-2%); }
-  100% { transform: translateY(2%); }
+.snow-back,
+.snow-mid,
+.snow-front {
+  background-repeat: repeat;
+}
+
+.snow-back {
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, rgba(194,164,90,.55), transparent 60%),
+    radial-gradient(1.5px 1.5px at 120px 80px, rgba(194,164,90,.45), transparent 60%),
+    radial-gradient(2px 2px at 220px 140px, rgba(194,164,90,.5), transparent 60%);
+  background-size: 260px 260px;
+  animation: fall 18s linear infinite;
+  opacity: .8;
+}
+
+.snow-mid {
+  background-image:
+    radial-gradient(2.5px 2.5px at 60px 50px, rgba(120,110,80,.45), transparent 60%),
+    radial-gradient(2px 2px at 180px 160px, rgba(120,110,80,.4), transparent 60%);
+  background-size: 320px 320px;
+  animation: fall 26s linear infinite;
+  opacity: .7;
+}
+
+.snow-front {
+  background-image:
+    radial-gradient(3px 3px at 100px 120px, rgba(80,70,50,.35), transparent 60%),
+    radial-gradient(2.5px 2.5px at 260px 40px, rgba(80,70,50,.3), transparent 60%);
+  background-size: 400px 400px;
+  animation: fall 34s linear infinite;
+  opacity: .6;
+}
+
+@keyframes fall {
+  0%   { background-position: 0 0; }
+  100% { background-position: 0 100vh; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .snow { animation: none; }
+  .snow-back, .snow-mid, .snow-front { animation: none; }
 }
 
-/* Экраны */
+/* ===== ГИРЛЯНДА ПО ВЕРХУ ===== */
+.garland {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 26px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.garland span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c2a45a;
+  box-shadow: 0 0 10px rgba(194,164,90,.65), 0 0 2px rgba(194,164,90,.9);
+  margin-top: 6px;
+  animation: glow 3.2s ease-in-out infinite;
+}
+
+.garland span:nth-child(3n)   { animation-delay: .4s; }
+.garland span:nth-child(3n+1) { animation-delay: .9s; }
+.garland span:nth-child(3n+2) { animation-delay: 1.5s; }
+
+@keyframes glow {
+  0%, 100% { opacity: .45; transform: translateY(0); }
+  50%      { opacity: 1;   transform: translateY(2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garland span { animation: none; }
+}
+
+/* ===== ЭКРАНЫ ===== */
 .screen {
   position: relative;
   z-index: 1;
@@ -66,7 +124,7 @@ body {
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Бумага */
+/* ===== БУМАГА ===== */
 .paper {
   max-width: 560px;
   width: 100%;
@@ -82,7 +140,23 @@ body {
 
 .paper-wide { max-width: 780px; }
 
-/* Звёздочка */
+.paper-one {
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===== ЁЛКА ===== */
+.tree {
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  width: 150px;
+  height: 225px;
+  opacity: .9;
+  pointer-events: none;
+}
+
+/* ===== ЗВЁЗДОЧКА ===== */
 .star {
   color: #c2a45a;
   font-size: 18px;
@@ -90,7 +164,7 @@ body {
   letter-spacing: .2em;
 }
 
-/* Типографика */
+/* ===== ТИПОГРАФИКА ===== */
 .hand {
   font-family: "Cormorant Garamond", serif;
   font-weight: 500;
@@ -154,7 +228,7 @@ h4 {
   margin: 0 0 28px;
 }
 
-/* Факты */
+/* ===== ФАКТЫ ===== */
 .facts {
   display: flex;
   flex-wrap: wrap;
@@ -168,26 +242,45 @@ h4 {
 
 .facts .dot { color: #b8b2a2; }
 
-/* Кнопка */
-.open-button {
+/* ===== ПОДАРОК-КНОПКА ===== */
+.gift-button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: none;
   border: 0;
-  background: linear-gradient(180deg, #3f5138, #34452e);
-  color: #f7f3ea;
-  padding: 16px 32px;
-  border-radius: 999px;
-  font: 500 14px "DM Sans", sans-serif;
-  letter-spacing: .06em;
+  padding: 0;
   cursor: pointer;
-  transition: background .3s ease, transform .3s ease, box-shadow .3s ease;
-  box-shadow: 0 6px 18px rgba(63, 81, 56, .22);
+  margin-top: 12px;
+  transition: transform .3s ease;
 }
 
-.open-button:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 22px rgba(63, 81, 56, .28);
+.gift-button:hover {
+  transform: translateY(-3px);
 }
 
-/* Орнамент-разделитель */
+.gift-svg {
+  width: 130px;
+  height: auto;
+  filter: drop-shadow(0 8px 18px rgba(63,81,56,.22));
+  transition: filter .3s ease;
+}
+
+.gift-button:hover .gift-svg {
+  filter: drop-shadow(0 12px 22px rgba(63,81,56,.32));
+}
+
+.gift-label {
+  font: 500 12px "DM Sans", sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #3f5138;
+  border-bottom: 1px solid rgba(63,81,56,.35);
+  padding-bottom: 4px;
+}
+
+/* ===== ОРНАМЕНТ-РАЗДЕЛИТЕЛЬ ===== */
 .ornament {
   display: flex;
   align-items: center;
@@ -209,7 +302,7 @@ h4 {
   opacity: .85;
 }
 
-/* Идеи */
+/* ===== ИДЕИ ===== */
 .ideas {
   display: grid;
   grid-template-columns: 1fr;
@@ -293,11 +386,10 @@ h4 {
   margin-top: 10px;
 }
 
-/* Пока картинок нет — показываем градиентные заглушки,
-   чтобы было видно, что карусель работает */
-.city-nn       { background-image: linear-gradient(135deg, #c9d3c0, #e8e0cf); }
-.city-vladimir { background-image: linear-gradient(135deg, #d6c9b1, #efe6d3); }
-.city-yaroslavl{ background-image: linear-gradient(135deg, #b9c7b3, #ddd6c4); }
+/* Заглушки, пока нет реальных фото */
+.city-nn        { background-image: linear-gradient(135deg, #c9d3c0, #e8e0cf); }
+.city-vladimir  { background-image: linear-gradient(135deg, #d6c9b1, #efe6d3); }
+.city-yaroslavl { background-image: linear-gradient(135deg, #b9c7b3, #ddd6c4); }
 
 .house-1 { background-image: linear-gradient(135deg, #b7c2a8, #e3d9c3); }
 .house-2 { background-image: linear-gradient(135deg, #cdbfa4, #efe4cf); }
@@ -307,7 +399,7 @@ h4 {
 .hotel-2 { background-image: linear-gradient(135deg, #c3cdbd, #e6dfcd); }
 .hotel-3 { background-image: linear-gradient(135deg, #d0c2a8, #ece2cd); }
 
-/* Точки */
+/* ===== ТОЧКИ КАРУСЕЛИ ===== */
 .idea-dots {
   display: flex;
   justify-content: center;
@@ -331,7 +423,7 @@ h4 {
   transform: scale(1.25);
 }
 
-/* Подпись */
+/* ===== ПОДПИСЬ ===== */
 .signature {
   font-family: "Cormorant Garamond", serif;
   font-style: italic;
@@ -341,7 +433,7 @@ h4 {
   margin: 40px 0 0;
 }
 
-/* Мобильная адаптация */
+/* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
 @media (max-width: 720px) {
   .paper { padding: 40px 26px; }
   .hand { font-size: 34px; }
@@ -352,4 +444,17 @@ h4 {
   .idea { padding: 22px 18px 18px; }
   .idea-image { height: 190px; }
   .signature { font-size: 24px; }
+
+  .tree {
+    width: 110px;
+    height: 165px;
+    right: -14px;
+    bottom: -14px;
+    opacity: .75;
+  }
+
+  .gift-svg { width: 110px; }
+
+  .garland { height: 20px; }
+  .garland span { width: 5px; height: 5px; margin-top: 4px; }
 }
