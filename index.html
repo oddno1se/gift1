@@ -3,135 +3,89 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f2eb">
-  <meta name="description" content="Подарок для мамы и папы — два дня и две ночи отдыха.">
-  <title>Время для себя — подарок для мамы и папы</title>
+  <meta name="theme-color" content="#f7f3ea">
+  <meta name="description" content="Мама, папа, привет. Это вам.">
+  <title>Мама, папа, привет</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="topline"><span>ПОДАРОК НА НОВЫЙ ГОД</span><span>ДЛЯ МАМЫ И ПАПЫ</span></div>
 
-  <main>
-    <section class="hero" id="top">
-      <div class="hero-photo"></div>
-      <div class="hero-shade"></div>
-      <nav class="nav">
-        <a class="brand" href="#top">Время <i>для себя</i></a>
-        <a class="nav-link" href="#choose">Выбрать отдых <span>↗</span></a>
-      </nav>
-      <div class="hero-content">
-        <p class="eyebrow light">ВАШ НОВОГОДНИЙ ПОДАРОК</p>
-        <h1>Пора<br><em>сменить</em><br>обстановку.</h1>
-        <p class="hero-copy">Два дня и две ночи, чтобы побыть вдвоём, увидеть новое и никуда не торопиться.</p>
-        <button class="button button-light" id="reveal">Открыть подарок <span>↓</span></button>
-      </div>
-      <div class="hero-note"><span class="note-line"></span> НЕ ВЕЩЬ. ВПЕЧАТЛЕНИЕ.</div>
-    </section>
+  <!-- ЭКРАН 1 -->
+  <section class="screen screen-one" id="screen-one">
+    <div class="paper">
+      <p class="hand">Мама, папа, привет.</p>
+      <p class="lead">Мы думали, что вам подарить, и появилась такая идея...</p>
+      <button class="open-button" id="openGift">Открыть подарок</button>
+    </div>
+  </section>
 
-    <section class="intro section-pad" id="gift">
-      <div class="section-kicker">01 / САМОЕ ГЛАВНОЕ</div>
-      <div class="intro-grid">
-        <h2>Мама и папа,<br><em>это для вас.</em></h2>
-        <div class="intro-text">
-          <p>Я дарю вам небольшое путешествие — возможность выбраться из привычных дел и провести выходные так, как захочется именно вам.</p>
-          <p>Можно отправиться в красивый старинный город, снять уютный дом с баней или устроить себе комфортный отдых в загородном отеле.</p>
-          <div class="promise"><span>♡</span> Даты и место выбираете вы. Организацию беру на себя.</div>
-        </div>
-      </div>
+  <!-- ЭКРАН 2 -->
+  <section class="screen screen-two is-hidden" id="screen-two">
+    <div class="paper">
+      <p class="lead">Мы решили подарить вам два дня и две ночи, чтобы уехать вдвоём. А куда и когда — выбираете вы сами.</p>
+      <p class="hint">(Листайте дальше — я всё расписал.)</p>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 3 -->
+  <section class="screen screen-three is-hidden" id="screen-three">
+    <div class="paper paper-wide">
+
       <div class="facts">
-        <div><strong>2</strong><span>человека</span></div>
-        <div><strong>2</strong><span>ночи</span></div>
-        <div><strong>0</strong><span>поводов спешить</span></div>
-      </div>
-    </section>
-
-    <section class="choose section-pad" id="choose">
-      <div class="section-kicker">02 / ВЫБЕРИТЕ СВОЙ СЦЕНАРИЙ</div>
-      <div class="section-heading">
-        <h2>Какими будут<br><em>ваши выходные?</em></h2>
-        <p>Три идеи для поездки на автомобиле из Фрязино. А окончательное решение — за вами.</p>
+        <span>2 человека</span>
+        <span class="dot">·</span>
+        <span>2 ночи</span>
+        <span class="dot">·</span>
+        <span>0 поводов спешить</span>
       </div>
 
-      <article class="feature-card city-feature">
-        <div class="feature-image city-image"></div>
-        <div class="feature-body">
-          <div class="feature-number">01 — ГОРОДСКОЕ ПУТЕШЕСТВИЕ</div>
-          <h3>Новый город.<br>Новые впечатления.</h3>
-          <p>Сменить привычные улицы на старинные площади, красивые набережные, музеи и уютные рестораны.</p>
-          <button class="text-button" data-scroll="cities">Посмотреть города <span>↓</span></button>
-        </div>
-      </article>
+      <h2>Собственно, вот идея.</h2>
+      <p class="body-text">
+        Можно уехать в другой город — погулять, посидеть в кафе, посмотреть на дома, которые старше нас всех.
+        Или снять домик за городом с баней или горячим чаном.
+        Или отель, где за вас всё приготовят.
+        Мне кажется, вам подойдёт любой из вариантов — главное, чтобы вы были вдвоём и никуда не спешили.
+      </p>
 
-      <div class="city-wrap" id="cities">
-        <div class="carousel-head">
-          <div><p class="eyebrow">ВЫБИРАЙТЕ НАПРАВЛЕНИЕ</p><h3>Куда отправимся?</h3></div>
-          <div class="carousel-controls"><button aria-label="Предыдущие города" id="prevCity">←</button><button aria-label="Следующие города" id="nextCity">→</button></div>
-        </div>
-        <div class="city-track" id="cityTrack">
-          <article class="city-card">
-            <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1000&q=85" alt="Архитектура старинного города в летний день">
-            <div class="city-card-content"><span>01 / КЛАССИКА</span><h4>Владимир</h4><p>Белокаменная архитектура, тихие улочки и виды на Клязьму.</p><small>Ориентир от Фрязино: 2 ч 30 мин · история · прогулки</small></div>
-          </article>
-          <article class="city-card">
-            <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=85" alt="Зелёный городской парк и архитектура летом">
-            <div class="city-card-content"><span>02 / ВОЛЖСКИЙ ГОРОД</span><h4>Ярославль</h4><p>Волжская набережная, исторический центр и красивые закаты у воды.</p><small>Ориентир от Фрязино: около 4 ч · набережная · музеи</small></div>
-          </article>
-          <article class="city-card">
-            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85" alt="Летний пейзаж с рекой и зелёными холмами">
-            <div class="city-card-content"><span>03 / БОЛЬШОЕ ПУТЕШЕСТВИЕ</span><h4>Нижний Новгород</h4><p>Кремль, простор Волги и Оки, канатная дорога и панорамные виды.</p><small>Ориентир от Фрязино: 5 ч 45 мин · дальний вариант</small></div>
-          </article>
-          <article class="city-card your-card">
-            <div class="your-card-art"><span>✳</span></div>
-            <div class="city-card-content"><span>04 / ВАША ИДЕЯ</span><h4>Ваш вариант</h4><p>Есть город, куда давно хотелось? Предложите его — обсудим и спланируем поездку.</p><small>Любое направление в разумной авто-доступности</small></div>
-          </article>
-        </div>
-        <p class="carousel-hint">Время в пути ориентировочное, без учёта пятничных пробок и остановок. Листайте карточки пальцем или стрелками <span>⟶</span></p>
+      <div class="divider"></div>
+
+      <h3>Три идеи, если нужно вдохновение</h3>
+      <p class="note">(Но если у вас есть своя — тем лучше.)</p>
+
+      <div class="ideas">
+        <article class="idea">
+          <div class="idea-image city-image"></div>
+          <h4>Другой город</h4>
+          <p>Старинные улицы, кафе, музеи. Владимир, Ярославль, Нижний Новгород — или любой другой город, куда давно хотелось.</p>
+        </article>
+        <article class="idea">
+          <div class="idea-image house-image"></div>
+          <h4>Домик за городом</h4>
+          <p>Тишина, природа, баня или горячий чан. Неспешные завтраки и вечера без планов.</p>
+        </article>
+        <article class="idea">
+          <div class="idea-image hotel-image"></div>
+          <h4>Загородный отель</h4>
+          <p>Красивый номер, ресторан, бассейн или SPA. Всё уже готово, никаких бытовых хлопот.</p>
+        </article>
       </div>
 
-      <div class="feature-card reverse">
-        <div class="feature-image house-image"></div>
-        <div class="feature-body">
-          <div class="feature-number">02 — ЗАГОРОДНЫЙ ДОМ</div>
-          <h3>Тишина, природа<br>и своя баня.</h3>
-          <p>Отдельный домик на выходные: неспешный завтрак, прогулка, баня, ужин на мангале и вечер без планов.</p>
-          <div class="location-chips"><span>Мещера</span><span>Шатурское направление</span><span>Восточное Подмосковье</span><span>Ваш вариант</span></div>
-        </div>
-      </div>
+      <div class="divider"></div>
 
-      <div class="feature-card">
-        <div class="feature-image hotel-image"></div>
-        <div class="feature-body">
-          <div class="feature-number">03 — ЗАГОРОДНЫЙ ОТЕЛЬ</div>
-          <h3>Отдых, где<br>всё уже готово.</h3>
-          <p>Красивый номер, ресторан, бассейн или SPA, ухоженная территория и прогулки на свежем воздухе. Никакой готовки и бытовых хлопот.</p>
-          <div class="location-chips"><span>Восточное Подмосковье</span><span>Мещера</span><span>Северо-восток области</span><span>Ваш вариант</span></div>
-        </div>
-      </div>
-    </section>
+      <h3>Как это работает</h3>
+      <p class="body-text">
+        Дату вы выбираете сами. Скажите, когда удобно, и мы всё забронируем.
+        Место тоже за вами: любой из этих вариантов или свой.
+        Вам остаётся только собрать чемодан.
+      </p>
 
-    <section class="details section-pad">
-      <div class="section-kicker">03 / УСЛОВИЯ ПОДАРКА</div>
-      <div class="details-grid">
-        <div><p class="eyebrow">ВАШЕ ВРЕМЯ — ВАШИ ПРАВИЛА</p><h2>Никаких<br><em>фиксированных дат.</em></h2></div>
-        <div class="detail-list">
-          <div><b>01</b><p><strong>Когда удобно вам</strong><br>Выбираете любые подходящие выходные и заранее согласовываете их со мной.</p></div>
-          <div><b>02</b><p><strong>Куда захочется</strong><br>Выбираете один из вариантов или предлагаете свой.</p></div>
-          <div><b>03</b><p><strong>Остальное — на мне</strong><br>Я подберу место, проверю условия и организую бронирование.</p></div>
-        </div>
-      </div>
-      <div class="closing">
-        <div class="closing-mark">✳</div>
-        <p class="eyebrow light">САМОЕ ВАЖНОЕ</p>
-        <h2>Пусть у вас<br>будет <em>время друг для друга.</em></h2>
-        <p>Люблю вас. С Новым годом!</p>
-        <a href="#top" class="back-top">Вернуться наверх ↑</a>
-      </div>
-    </section>
-  </main>
-  <footer><span>СДЕЛАНО С ЛЮБОВЬЮ</span><span>ВАШ НОВОГОДНИЙ ПОДАРОК · 2027</span></footer>
+      <p class="signature">Саша и Катя</p>
+    </div>
+  </section>
+
   <script src="script.js"></script>
 </body>
 </html>
