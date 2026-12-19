@@ -54,16 +54,18 @@ window.addEventListener('wheel', (e) => {
   }
 }, { passive: true });
 
-// 3. Карусели в идеях
-document.querySelectorAll('.idea').forEach((idea) => {
-  const track = idea.querySelector('.idea-track');
-  const slides = idea.querySelectorAll('.idea-slide');
-  const prev = idea.querySelector('.idea-arrow[data-dir="-1"]');
-  const next = idea.querySelector('.idea-arrow[data-dir="1"]');
-  const dotsWrap = idea.querySelector('.idea-dots');
+// 3. Универсальные карусели (работают для .idea и .city-card)
+function initCarousel(root) {
+  const track = root.querySelector('[data-track]');
+  const slides = root.querySelectorAll('[data-slide]');
+  const dotsWrap = root.querySelector('[data-dots]');
+  const prev = root.querySelector('[data-dir="-1"]');
+  const next = root.querySelector('[data-dir="1"]');
 
-  let index = 0;
+  if (!track || !slides.length || !dotsWrap) return;
+
   const total = slides.length;
+  let index = 0;
 
   // Точки
   const dots = [];
@@ -82,8 +84,8 @@ document.querySelectorAll('.idea').forEach((idea) => {
     dots.forEach((d, di) => d.classList.toggle('is-active', di === index));
   }
 
-  prev.addEventListener('click', () => goTo(index - 1));
-  next.addEventListener('click', () => goTo(index + 1));
+  if (prev) prev.addEventListener('click', () => goTo(index - 1));
+  if (next) next.addEventListener('click', () => goTo(index + 1));
 
   // Свайп
   let startX = 0;
@@ -101,6 +103,7 @@ document.querySelectorAll('.idea').forEach((idea) => {
     if (Math.abs(dx) > 40) goTo(index + (dx < 0 ? 1 : -1));
   }, { passive: true });
 
-  // Инициализация
   goTo(0);
-});
+}
+
+document.querySelectorAll('[data-carousel]').forEach(initCarousel);
