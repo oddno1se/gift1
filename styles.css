@@ -473,12 +473,12 @@ body {
 }
 
 /* ===== ЗАГЛУШКИ ПОД ФОТО ===== */
-.city-pereslavl-1 { background-image: linear-gradient(135deg, #c9d3c0, #e8e0cf); }
+.city-pereslavl-1 { background-image: url('images/pereslavl.jpg'); }
 .city-vladimir-1  { background-image: url('images/vladimir.jpg'); }
-.city-suzdal-1    { background-image: linear-gradient(135deg, #e0d2b6, #f2e8d2); }
-.city-rostov-1    { background-image: linear-gradient(135deg, #d8ccb4, #f0e7d5); }
-.city-yaroslavl-1 { background-image: linear-gradient(135deg, #b9c7b3, #ddd6c4); }
-.city-nn-1        { background-image: linear-gradient(135deg, #b8c8d6, #e0e6ec); }
+.city-suzdal-1    { background-image: url('images/suzdal.jpg'); }
+.city-rostov-1    { background-image: url('images/rostov.jpg'); }
+.city-yaroslavl-1 { background-image: url('images/yar.jpg'); }
+.city-nn-1        { background-image: url('images/nn.jpg'); }
 
 .house-1 { background-image: linear-gradient(135deg, #b7c2a8, #e3d9c3); }
 .hotel-1 { background-image: linear-gradient(135deg, #d8ccb4, #f0e7d5); }
