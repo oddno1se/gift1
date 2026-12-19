@@ -16,7 +16,7 @@ body {
   overflow-x: hidden;
 }
 
-/* ===== СНЕГ: три слоя, контрастный, реально падает ===== */
+/* ===== СНЕГ ===== */
 .snow {
   position: fixed;
   inset: 0;
@@ -67,7 +67,7 @@ body {
   .snow-back, .snow-mid, .snow-front { animation: none; }
 }
 
-/* ===== ГИРЛЯНДА ПО ВЕРХУ ===== */
+/* ===== ГИРЛЯНДА ===== */
 .garland {
   position: fixed;
   top: 0;
@@ -280,7 +280,7 @@ h4 {
   padding-bottom: 4px;
 }
 
-/* ===== ОРНАМЕНТ-РАЗДЕЛИТЕЛЬ ===== */
+/* ===== ОРНАМЕНТ ===== */
 .ornament {
   display: flex;
   align-items: center;
@@ -386,11 +386,7 @@ h4 {
   margin-top: 10px;
 }
 
-/* Заглушки, пока нет реальных фото */
-.city-nn        { background-image: linear-gradient(135deg, #c9d3c0, #e8e0cf); }
-.city-vladimir  { background-image: linear-gradient(135deg, #d6c9b1, #efe6d3); }
-.city-yaroslavl { background-image: linear-gradient(135deg, #b9c7b3, #ddd6c4); }
-
+/* Заглушки для домика и отеля */
 .house-1 { background-image: linear-gradient(135deg, #b7c2a8, #e3d9c3); }
 .house-2 { background-image: linear-gradient(135deg, #cdbfa4, #efe4cf); }
 .house-3 { background-image: linear-gradient(135deg, #a9b8a3, #d9cfba); }
@@ -399,7 +395,7 @@ h4 {
 .hotel-2 { background-image: linear-gradient(135deg, #c3cdbd, #e6dfcd); }
 .hotel-3 { background-image: linear-gradient(135deg, #d0c2a8, #ece2cd); }
 
-/* ===== ТОЧКИ КАРУСЕЛИ ===== */
+/* ===== ТОЧКИ КАРУСЕЛИ (старые) ===== */
 .idea-dots {
   display: flex;
   justify-content: center;
@@ -422,6 +418,190 @@ h4 {
   background: #6b7a5e;
   transform: scale(1.25);
 }
+
+/* ===== ГОРОДА: сетка карточек ===== */
+.idea-cities {
+  padding-bottom: 8px;
+}
+
+.cities {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+@media (min-width: 640px) {
+  .cities {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ===== КАРТОЧКА ГОРОДА ===== */
+.city-card {
+  background: #fffdf8;
+  border-radius: 12px;
+  border: 1px solid rgba(190, 170, 120, .18);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.city-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(80, 70, 50, .10);
+}
+
+/* ===== КАРУСЕЛЬ ГОРОДА ===== */
+.city-carousel {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #e6e0d2;
+}
+
+.city-track {
+  display: flex;
+  height: 100%;
+  transition: transform .6s cubic-bezier(.22, .61, .36, 1);
+  will-change: transform;
+}
+
+.city-photo {
+  flex: 0 0 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-color: #e6e0d2;
+}
+
+/* Стрелки появляются при наведении */
+.city-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 253, 248, .88);
+  color: #3a3a34;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity .25s ease, background .25s ease;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.city-card:hover .city-arrow,
+.city-card:focus-within .city-arrow {
+  opacity: 1;
+}
+
+.city-prev { left: 10px; }
+.city-next { right: 10px; }
+
+@media (hover: none) {
+  .city-arrow { opacity: 1; }
+}
+
+/* ===== ТОЧКИ ГОРОДА ===== */
+.city-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+}
+
+.city-dots button {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, .6);
+  cursor: pointer;
+  padding: 0;
+  transition: background .25s ease, transform .25s ease;
+}
+
+.city-dots button.is-active {
+  background: #fff;
+  transform: scale(1.3);
+}
+
+/* ===== ТЕКСТ ГОРОДА ===== */
+.city-info {
+  padding: 18px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.city-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.city-head h4 {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.15;
+}
+
+.city-meta {
+  font: 500 11px "DM Sans", sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #6b7a5e;
+  background: rgba(107, 122, 94, .09);
+  padding: 4px 10px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+.city-desc {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #5c5c52;
+  margin: 0;
+}
+
+/* ===== ЗАГЛУШКИ ПОД ФОТО ГОРОДОВ ===== */
+/* Замени градиенты на url('images/...') когда добавишь фотки */
+.city-pereslavl-1 { background-image: linear-gradient(135deg, #c9d3c0, #e8e0cf); }
+.city-pereslavl-2 { background-image: linear-gradient(135deg, #d6c9b1, #efe6d3); }
+.city-pereslavl-3 { background-image: linear-gradient(135deg, #b9c7b3, #ddd6c4); }
+
+.city-vladimir-1 { background-image: linear-gradient(135deg, #c6d0c1, #e5ddcc); }
+.city-vladimir-2 { background-image: linear-gradient(135deg, #b8c3ae, #dcd4c1); }
+.city-vladimir-3 { background-image: linear-gradient(135deg, #cfc3a9, #ebe1cc); }
+
+.city-suzdal-1 { background-image: linear-gradient(135deg, #e0d2b6, #f2e8d2); }
+.city-suzdal-2 { background-image: linear-gradient(135deg, #c9bfa3, #e6dcc4); }
+.city-suzdal-3 { background-image: linear-gradient(135deg, #d4c9ae, #efe4cc); }
+
+.city-rostov-1 { background-image: linear-gradient(135deg, #d8ccb4, #f0e7d5); }
+.city-rostov-2 { background-image: linear-gradient(135deg, #c3cdbd, #e6dfcd); }
+.city-rostov-3 { background-image: linear-gradient(135deg, #d0c2a8, #ece2cd); }
+
+.city-yaroslavl-1 { background-image: linear-gradient(135deg, #b9c7b3, #ddd6c4); }
+.city-yaroslavl-2 { background-image: linear-gradient(135deg, #d6c9b1, #efe6d3); }
+.city-yaroslavl-3 { background-image: linear-gradient(135deg, #c2a45a, #e8d9a8); }
+
+.city-nn-1 { background-image: linear-gradient(135deg, #b8c8d6, #e0e6ec); }
+.city-nn-2 { background-image: linear-gradient(135deg, #c7b9a3, #e8ddc9); }
+.city-nn-3 { background-image: linear-gradient(135deg, #a8b9c9, #d6dee5); }
 
 /* ===== ПОДПИСЬ ===== */
 .signature {
@@ -457,4 +637,9 @@ h4 {
 
   .garland { height: 20px; }
   .garland span { width: 5px; height: 5px; margin-top: 4px; }
+
+  .city-head h4 { font-size: 19px; }
+  .city-info { padding: 16px 18px 20px; }
+  .city-desc { font-size: 14px; }
+  .city-arrow { width: 28px; height: 28px; font-size: 14px; }
 }
