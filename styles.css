@@ -104,8 +104,9 @@ body {
   .garland span { animation: none; }
 }
 
-/* ===== ЭКРАНЫ ===== */
-.screen {
+/* ===== ЭКРАНЫ 1 и 2 ===== */
+.screen-one,
+.screen-two {
   position: relative;
   z-index: 1;
   min-height: 100svh;
@@ -188,60 +189,6 @@ body {
   margin: 0;
 }
 
-h2 {
-  font-family: "Cormorant Garamond", serif;
-  font-weight: 500;
-  font-size: 36px;
-  line-height: 1.2;
-  margin: 32px 0 20px;
-  color: #2f3a2c;
-}
-
-h3 {
-  font-family: "Cormorant Garamond", serif;
-  font-weight: 500;
-  font-size: 28px;
-  line-height: 1.25;
-  margin: 0 0 8px;
-  color: #2f3a2c;
-}
-
-h4 {
-  font-family: "Cormorant Garamond", serif;
-  font-weight: 500;
-  font-size: 22px;
-  margin: 0;
-  color: #2f3a2c;
-}
-
-.body-text {
-  font-size: 16px;
-  line-height: 1.8;
-  color: #4a4a42;
-  margin: 0 0 24px;
-}
-
-.note {
-  font-size: 14px;
-  color: #8a8578;
-  font-style: italic;
-  margin: 0 0 28px;
-}
-
-/* ===== ФАКТЫ ===== */
-.facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  font-family: "Cormorant Garamond", serif;
-  font-size: 22px;
-  color: #6b7a5e;
-  letter-spacing: .02em;
-  margin-bottom: 8px;
-}
-
-.facts .dot { color: #b8b2a2; }
-
 /* ===== ПОДАРОК-КНОПКА ===== */
 .gift-button {
   display: inline-flex;
@@ -280,304 +227,231 @@ h4 {
   padding-bottom: 4px;
 }
 
-/* ===== ОРНАМЕНТ ===== */
-.ornament {
+/* ===== ЭКРАН 3: ФУЛСКРИН-СЛАЙДЕР ===== */
+.screen-three {
+  position: relative;
+  z-index: 1;
+  height: 100svh;
+  overflow: hidden;
+  background: #1a1a16;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
   display: flex;
+  align-items: flex-end;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .6s ease, visibility .6s ease;
+  pointer-events: none;
+}
+
+.slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Фон-картинка */
+.slide-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-color: #2a2a24;
+  transform: scale(1.04);
+  transition: transform 6s ease;
+}
+
+.slide.is-active .slide-bg {
+  transform: scale(1);
+}
+
+/* Градиент для читаемости текста */
+.slide-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg,
+      rgba(20, 20, 16, .25) 0%,
+      rgba(20, 20, 16, .45) 35%,
+      rgba(20, 20, 16, .85) 100%);
+  pointer-events: none;
+}
+
+/* Контент */
+.slide-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 720px;
+  padding: 0 28px 56px;
+  color: #fffdf8;
+  transform: translateY(30px);
+  opacity: 0;
+  transition: transform .8s cubic-bezier(.22,.61,.36,1) .15s,
+              opacity .8s ease .15s;
+}
+
+.slide.is-active .slide-content {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.slide-kicker {
+  font: 500 12px "DM Sans", sans-serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #e0c47c;
+  margin: 0 0 14px;
+}
+
+.slide-title {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 500;
+  font-size: 52px;
+  line-height: 1.05;
+  margin: 0 0 16px;
+  color: #fffdf8;
+  text-shadow: 0 2px 20px rgba(0,0,0,.35);
+}
+
+.slide-meta {
+  font: 500 13px "DM Sans", sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #e0c47c;
+  margin: 0 0 18px;
+}
+
+.slide-text {
+  font-size: 17px;
+  line-height: 1.65;
+  color: rgba(255, 253, 248, .88);
+  margin: 0;
+  max-width: 520px;
+}
+
+.slide-signature {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 28px;
+  color: #e0c47c;
+  margin: 32px 0 0;
+}
+
+/* Подсказка «листайте» */
+.slide-swipe-hint {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 14px;
-  margin: 40px 0;
-  color: #c2a45a;
+  gap: 10px;
+  margin-top: 32px;
+  font: 500 12px "DM Sans", sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(255, 253, 248, .7);
 }
 
-.ornament span {
-  height: 1px;
-  width: 64px;
-  background: linear-gradient(90deg, transparent, #d9c9a1, transparent);
+.slide-swipe-arrow {
+  display: inline-block;
+  animation: swipe 1.6s ease-in-out infinite;
 }
 
-.ornament i {
-  font-style: normal;
-  font-size: 14px;
-  opacity: .85;
+@keyframes swipe {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(6px); }
 }
 
-/* ===== ИДЕИ ===== */
-.ideas {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 36px;
-  margin-top: 28px;
-}
-
-.idea {
-  background: #faf7ef;
-  border-radius: 14px;
-  padding: 26px 26px 22px;
-  border: 1px solid rgba(190, 170, 120, .18);
-}
-
-.idea-head {
+/* Точки-миниатюры для переключения фото внутри слайда */
+.slide-thumbs {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  z-index: 3;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
+  gap: 8px;
 }
 
-.idea-controls {
-  display: flex;
-  gap: 6px;
-}
-
-.idea-arrow {
+.slide-thumb {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 1px solid #d9c9a1;
-  background: #fffdf8;
-  color: #6b7a5e;
-  font-size: 16px;
-  cursor: pointer;
-  transition: background .25s ease, color .25s ease;
-}
-
-.idea-arrow:hover {
-  background: #f1ead7;
-  color: #2f3a2c;
-}
-
-.idea-text {
-  font-size: 15px;
-  line-height: 1.7;
-  color: #5c5c52;
-  margin: 0 0 20px;
-}
-
-.idea-carousel {
-  overflow: hidden;
-  border-radius: 12px;
-}
-
-.idea-track {
-  display: flex;
-  transition: transform .6s cubic-bezier(.22,.61,.36,1);
-  will-change: transform;
-}
-
-.idea-slide {
-  flex: 0 0 100%;
-  margin: 0;
-}
-
-.idea-image {
-  height: 220px;
+  border: 2px solid rgba(255, 253, 248, .35);
   background-size: cover;
   background-position: center;
-  background-color: #e6e0d2;
-  border-radius: 12px;
-}
-
-.idea-slide figcaption {
-  font-family: "Cormorant Garamond", serif;
-  font-style: italic;
-  font-size: 16px;
-  color: #7a7a6e;
-  text-align: center;
-  margin-top: 10px;
-}
-
-/* Заглушки для домика и отеля */
-.house-1 { background-image: linear-gradient(135deg, #b7c2a8, #e3d9c3); }
-.house-2 { background-image: linear-gradient(135deg, #cdbfa4, #efe4cf); }
-.house-3 { background-image: linear-gradient(135deg, #a9b8a3, #d9cfba); }
-
-.hotel-1 { background-image: linear-gradient(135deg, #d8ccb4, #f0e7d5); }
-.hotel-2 { background-image: linear-gradient(135deg, #c3cdbd, #e6dfcd); }
-.hotel-3 { background-image: linear-gradient(135deg, #d0c2a8, #ece2cd); }
-
-/* ===== ТОЧКИ КАРУСЕЛИ (старые) ===== */
-.idea-dots {
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-  margin-top: 14px;
-}
-
-.idea-dots button {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  border: 0;
-  background: #d9c9a1;
-  cursor: pointer;
   padding: 0;
-  transition: background .25s ease, transform .25s ease;
+  cursor: pointer;
+  transition: border-color .25s ease, transform .25s ease;
 }
 
-.idea-dots button.is-active {
-  background: #6b7a5e;
-  transform: scale(1.25);
+.slide-thumb.is-active {
+  border-color: #e0c47c;
+  transform: scale(1.1);
 }
 
-/* ===== ГОРОДА: сетка карточек ===== */
-.idea-cities {
-  padding-bottom: 8px;
-}
-
-.cities {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
-  margin-top: 8px;
-}
-
-@media (min-width: 640px) {
-  .cities {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-/* ===== КАРТОЧКА ГОРОДА ===== */
-.city-card {
-  background: #fffdf8;
-  border-radius: 12px;
-  border: 1px solid rgba(190, 170, 120, .18);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: transform .3s ease, box-shadow .3s ease;
-}
-
-.city-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 28px rgba(80, 70, 50, .10);
-}
-
-/* ===== КАРУСЕЛЬ ГОРОДА ===== */
-.city-carousel {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: #e6e0d2;
-}
-
-.city-track {
-  display: flex;
-  height: 100%;
-  transition: transform .6s cubic-bezier(.22, .61, .36, 1);
-  will-change: transform;
-}
-
-.city-photo {
-  flex: 0 0 100%;
-  height: 100%;
-  background-size: cover;
-  background-position: center;
-  background-color: #e6e0d2;
-}
-
-/* Стрелки появляются при наведении */
-.city-arrow {
+/* Навигация по слайдам */
+.slide-nav {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 32px;
-  height: 32px;
+  z-index: 4;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  border: 0;
-  background: rgba(255, 253, 248, .88);
-  color: #3a3a34;
-  font-size: 15px;
+  border: 1px solid rgba(255, 253, 248, .25);
+  background: rgba(20, 20, 16, .35);
+  color: #fffdf8;
+  font-size: 18px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   opacity: 0;
-  transition: opacity .25s ease, background .25s ease;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  transition: opacity .3s ease, background .3s ease;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
-.city-card:hover .city-arrow,
-.city-card:focus-within .city-arrow {
+.screen-three:hover .slide-nav,
+.screen-three:focus-within .slide-nav {
   opacity: 1;
 }
 
-.city-prev { left: 10px; }
-.city-next { right: 10px; }
+.slide-nav:hover {
+  background: rgba(20, 20, 16, .6);
+}
+
+.slide-nav-prev { left: 16px; }
+.slide-nav-next { right: 16px; }
 
 @media (hover: none) {
-  .city-arrow { opacity: 1; }
+  .slide-nav { opacity: .9; }
 }
 
-/* ===== ТОЧКИ ГОРОДА ===== */
-.city-dots {
+/* Прогресс-бар */
+.slide-progress {
   position: absolute;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 6px;
+  top: 26px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 4;
+  background: rgba(255, 253, 248, .12);
 }
 
-.city-dots button {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  border: 0;
-  background: rgba(255, 255, 255, .6);
-  cursor: pointer;
-  padding: 0;
-  transition: background .25s ease, transform .25s ease;
+.slide-progress::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: var(--progress, 0%);
+  background: #e0c47c;
+  transition: width .5s ease;
 }
 
-.city-dots button.is-active {
-  background: #fff;
-  transform: scale(1.3);
-}
-
-/* ===== ТЕКСТ ГОРОДА ===== */
-.city-info {
-  padding: 18px 20px 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex: 1;
-}
-
-.city-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.city-head h4 {
-  margin: 0;
-  font-size: 21px;
-  line-height: 1.15;
-}
-
-.city-meta {
-  font: 500 11px "DM Sans", sans-serif;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: #6b7a5e;
-  background: rgba(107, 122, 94, .09);
-  padding: 4px 10px;
-  border-radius: 100px;
-  white-space: nowrap;
-}
-
-.city-desc {
-  font-size: 14.5px;
-  line-height: 1.65;
-  color: #5c5c52;
-  margin: 0;
-}
-
-/* ===== ЗАГЛУШКИ ПОД ФОТО ГОРОДОВ ===== */
+/* ===== ЗАГЛУШКИ ПОД ФОТО ===== */
 /* Замени градиенты на url('images/...') когда добавишь фотки */
 .city-pereslavl-1 { background-image: linear-gradient(135deg, #c9d3c0, #e8e0cf); }
 .city-pereslavl-2 { background-image: linear-gradient(135deg, #d6c9b1, #efe6d3); }
@@ -603,43 +477,4 @@ h4 {
 .city-nn-2 { background-image: linear-gradient(135deg, #c7b9a3, #e8ddc9); }
 .city-nn-3 { background-image: linear-gradient(135deg, #a8b9c9, #d6dee5); }
 
-/* ===== ПОДПИСЬ ===== */
-.signature {
-  font-family: "Cormorant Garamond", serif;
-  font-style: italic;
-  font-size: 28px;
-  color: #2f3a2c;
-  text-align: right;
-  margin: 40px 0 0;
-}
-
-/* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
-@media (max-width: 720px) {
-  .paper { padding: 40px 26px; }
-  .hand { font-size: 34px; }
-  .lead { font-size: 16px; }
-  h2 { font-size: 30px; }
-  h3 { font-size: 24px; }
-  .facts { font-size: 18px; }
-  .idea { padding: 22px 18px 18px; }
-  .idea-image { height: 190px; }
-  .signature { font-size: 24px; }
-
-  .tree {
-    width: 110px;
-    height: 165px;
-    right: -14px;
-    bottom: -14px;
-    opacity: .75;
-  }
-
-  .gift-svg { width: 110px; }
-
-  .garland { height: 20px; }
-  .garland span { width: 5px; height: 5px; margin-top: 4px; }
-
-  .city-head h4 { font-size: 19px; }
-  .city-info { padding: 16px 18px 20px; }
-  .city-desc { font-size: 14px; }
-  .city-arrow { width: 28px; height: 28px; font-size: 14px; }
-}
+.house-1 { background-image: linear-gradient(135deg, #b7c2a8, #e3d9c3);
