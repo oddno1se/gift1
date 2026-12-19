@@ -26,9 +26,7 @@ body {
 
 .snow-back,
 .snow-mid,
-.snow-front {
-  background-repeat: repeat;
-}
+.snow-front { background-repeat: repeat; }
 
 .snow-back {
   background-image:
@@ -116,7 +114,7 @@ body {
   padding: 60px 24px;
 }
 
-.screen.is-hidden { display: none; }
+.is-hidden { display: none !important; }
 
 .screen.is-revealing { animation: reveal .9s ease both; }
 
@@ -138,8 +136,6 @@ body {
   border: 1px solid rgba(190, 170, 120, .18);
   position: relative;
 }
-
-.paper-wide { max-width: 780px; }
 
 .paper-one {
   position: relative;
@@ -203,9 +199,7 @@ body {
   transition: transform .3s ease;
 }
 
-.gift-button:hover {
-  transform: translateY(-3px);
-}
+.gift-button:hover { transform: translateY(-3px); }
 
 .gift-svg {
   width: 130px;
@@ -227,7 +221,86 @@ body {
   padding-bottom: 4px;
 }
 
-/* ===== ЭКРАН 3: ФУЛСКРИН-СЛАЙДЕР ===== */
+/* ===== ШЛЮЗЫ (GATES) ===== */
+.gate {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  background:
+    radial-gradient(900px 600px at 50% 30%, rgba(194,164,90,.18), transparent 60%),
+    linear-gradient(160deg, #2f3a2c 0%, #1a1a16 100%);
+  color: #fffdf8;
+}
+
+.gate-inner {
+  max-width: 620px;
+  width: 100%;
+  text-align: center;
+}
+
+.gate-kicker {
+  font: 500 12px "DM Sans", sans-serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #e0c47c;
+  margin: 0 0 18px;
+}
+
+.gate-title {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 500;
+  font-size: 56px;
+  line-height: 1.05;
+  margin: 0 0 20px;
+  color: #fffdf8;
+}
+
+.gate-text {
+  font-size: 18px;
+  line-height: 1.65;
+  color: rgba(255, 253, 248, .85);
+  margin: 0 0 40px;
+}
+
+.gate-signature {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 30px;
+  color: #e0c47c;
+  margin: 32px 0 0;
+}
+
+.gate-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 12px "DM Sans", sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(255, 253, 248, .7);
+}
+
+.gate-arrow {
+  display: inline-block;
+  animation: swipe-down 1.6s ease-in-out infinite;
+}
+
+@keyframes swipe-down {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(6px); }
+}
+
+.gate-final {
+  background:
+    radial-gradient(900px 600px at 50% 30%, rgba(194,164,90,.22), transparent 60%),
+    linear-gradient(160deg, #3f5138 0%, #1a1a16 100%);
+}
+
+/* ===== СЛАЙДЕР ГОРОДОВ ===== */
 .screen-three {
   position: relative;
   z-index: 1;
@@ -253,7 +326,6 @@ body {
   pointer-events: auto;
 }
 
-/* Фон-картинка */
 .slide-bg {
   position: absolute;
   inset: 0;
@@ -264,11 +336,8 @@ body {
   transition: transform 6s ease;
 }
 
-.slide.is-active .slide-bg {
-  transform: scale(1);
-}
+.slide.is-active .slide-bg { transform: scale(1); }
 
-/* Градиент для читаемости текста */
 .slide-overlay {
   position: absolute;
   inset: 0;
@@ -280,7 +349,6 @@ body {
   pointer-events: none;
 }
 
-/* Контент */
 .slide-content {
   position: relative;
   z-index: 2;
@@ -333,64 +401,7 @@ body {
   max-width: 520px;
 }
 
-.slide-signature {
-  font-family: "Cormorant Garamond", serif;
-  font-style: italic;
-  font-size: 28px;
-  color: #e0c47c;
-  margin: 32px 0 0;
-}
-
-/* Подсказка «листайте» */
-.slide-swipe-hint {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 32px;
-  font: 500 12px "DM Sans", sans-serif;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: rgba(255, 253, 248, .7);
-}
-
-.slide-swipe-arrow {
-  display: inline-block;
-  animation: swipe 1.6s ease-in-out infinite;
-}
-
-@keyframes swipe {
-  0%, 100% { transform: translateX(0); }
-  50%      { transform: translateX(6px); }
-}
-
-/* Точки-миниатюры для переключения фото внутри слайда */
-.slide-thumbs {
-  position: absolute;
-  bottom: 24px;
-  right: 24px;
-  z-index: 3;
-  display: flex;
-  gap: 8px;
-}
-
-.slide-thumb {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 253, 248, .35);
-  background-size: cover;
-  background-position: center;
-  padding: 0;
-  cursor: pointer;
-  transition: border-color .25s ease, transform .25s ease;
-}
-
-.slide-thumb.is-active {
-  border-color: #e0c47c;
-  transform: scale(1.1);
-}
-
-/* Навигация по слайдам */
+/* Навигация по городам */
 .slide-nav {
   position: absolute;
   top: 50%;
@@ -414,13 +425,9 @@ body {
 }
 
 .screen-three:hover .slide-nav,
-.screen-three:focus-within .slide-nav {
-  opacity: 1;
-}
+.screen-three:focus-within .slide-nav { opacity: 1; }
 
-.slide-nav:hover {
-  background: rgba(20, 20, 16, .6);
-}
+.slide-nav:hover { background: rgba(20, 20, 16, .6); }
 
 .slide-nav-prev { left: 16px; }
 .slide-nav-next { right: 16px; }
@@ -429,7 +436,6 @@ body {
   .slide-nav { opacity: .9; }
 }
 
-/* Прогресс-бар */
 .slide-progress {
   position: absolute;
   top: 26px;
@@ -452,51 +458,15 @@ body {
 }
 
 /* ===== ЗАГЛУШКИ ПОД ФОТО ===== */
-/* Замени градиенты на url('images/...') когда добавишь фотки */
 .city-pereslavl-1 { background-image: linear-gradient(135deg, #c9d3c0, #e8e0cf); }
-.city-pereslavl-2 { background-image: linear-gradient(135deg, #d6c9b1, #efe6d3); }
-.city-pereslavl-3 { background-image: linear-gradient(135deg, #b9c7b3, #ddd6c4); }
-
-.city-vladimir-1 { background-image: linear-gradient(135deg, #c6d0c1, #e5ddcc); }
-.city-vladimir-2 { background-image: linear-gradient(135deg, #b8c3ae, #dcd4c1); }
-.city-vladimir-3 { background-image: linear-gradient(135deg, #cfc3a9, #ebe1cc); }
-
-.city-suzdal-1 { background-image: linear-gradient(135deg, #e0d2b6, #f2e8d2); }
-.city-suzdal-2 { background-image: linear-gradient(135deg, #c9bfa3, #e6dcc4); }
-.city-suzdal-3 { background-image: linear-gradient(135deg, #d4c9ae, #efe4cc); }
-
-.city-rostov-1 { background-image: linear-gradient(135deg, #d8ccb4, #f0e7d5); }
-.city-rostov-2 { background-image: linear-gradient(135deg, #c3cdbd, #e6dfcd); }
-.city-rostov-3 { background-image: linear-gradient(135deg, #d0c2a8, #ece2cd); }
-
+.city-vladimir-1  { background-image: linear-gradient(135deg, #c6d0c1, #e5ddcc); }
+.city-suzdal-1    { background-image: linear-gradient(135deg, #e0d2b6, #f2e8d2); }
+.city-rostov-1    { background-image: linear-gradient(135deg, #d8ccb4, #f0e7d5); }
 .city-yaroslavl-1 { background-image: linear-gradient(135deg, #b9c7b3, #ddd6c4); }
-.city-yaroslavl-2 { background-image: linear-gradient(135deg, #d6c9b1, #efe6d3); }
-.city-yaroslavl-3 { background-image: linear-gradient(135deg, #c2a45a, #e8d9a8); }
-
-.city-nn-1 { background-image: linear-gradient(135deg, #b8c8d6, #e0e6ec); }
-.city-nn-2 { background-image: linear-gradient(135deg, #c7b9a3, #e8ddc9); }
-.city-nn-3 { background-image: linear-gradient(135deg, #a8b9c9, #d6dee5); }
+.city-nn-1        { background-image: linear-gradient(135deg, #b8c8d6, #e0e6ec); }
 
 .house-1 { background-image: linear-gradient(135deg, #b7c2a8, #e3d9c3); }
-.house-2 { background-image: linear-gradient(135deg, #cdbfa4, #efe4cf); }
-.house-3 { background-image: linear-gradient(135deg, #a9b8a3, #d9cfba); }
-
 .hotel-1 { background-image: linear-gradient(135deg, #d8ccb4, #f0e7d5); }
-.hotel-2 { background-image: linear-gradient(135deg, #c3cdbd, #e6dfcd); }
-.hotel-3 { background-image: linear-gradient(135deg, #d0c2a8, #ece2cd); }
-
-/* Фоны интро и финала */
-.slide-bg-intro {
-  background-image:
-    radial-gradient(900px 600px at 30% 20%, rgba(194,164,90,.25), transparent 60%),
-    linear-gradient(160deg, #2f3a2c 0%, #1a1a16 100%);
-}
-
-.slide-bg-final {
-  background-image:
-    radial-gradient(900px 600px at 70% 30%, rgba(194,164,90,.22), transparent 60%),
-    linear-gradient(160deg, #3f5138 0%, #1a1a16 100%);
-}
 
 /* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
 @media (max-width: 720px) {
@@ -517,35 +487,16 @@ body {
   .garland { height: 20px; }
   .garland span { width: 5px; height: 5px; margin-top: 4px; }
 
-  /* Слайды на мобильном */
-  .slide-content {
-    padding: 0 22px 48px;
-    max-width: 100%;
-  }
+  .gate-title { font-size: 40px; }
+  .gate-text { font-size: 16px; }
+  .gate-signature { font-size: 24px; }
 
-  .slide-title {
-    font-size: 38px;
-  }
+  .slide-content { padding: 0 22px 48px; max-width: 100%; }
+  .slide-title { font-size: 38px; }
+  .slide-text { font-size: 16px; line-height: 1.6; }
+  .slide-kicker { font-size: 11px; letter-spacing: .14em; }
+  .slide-meta { font-size: 12px; }
 
-  .slide-text {
-    font-size: 16px;
-    line-height: 1.6;
-  }
-
-  .slide-kicker {
-    font-size: 11px;
-    letter-spacing: .14em;
-  }
-
-  .slide-meta {
-    font-size: 12px;
-  }
-
-  .slide-signature {
-    font-size: 24px;
-  }
-
-  /* Стрелки навигации на мобильном — компактнее, у нижнего края */
   .slide-nav {
     top: auto;
     bottom: 18px;
@@ -559,19 +510,5 @@ body {
   .slide-nav-prev { left: 18px; }
   .slide-nav-next { right: 18px; }
 
-  /* Точки-миниатюры на мобильном — над стрелками */
-  .slide-thumbs {
-    bottom: 70px;
-    right: 50%;
-    transform: translateX(50%);
-  }
-
-  .slide-thumb {
-    width: 30px;
-    height: 30px;
-  }
-
-  .slide-progress {
-    top: 20px;
-  }
+  .slide-progress { top: 20px; }
 }
