@@ -177,8 +177,14 @@
       </div>
     </div>
 
-    <button class="slide-nav slide-nav-prev" id="cityPrev" aria-label="Предыдущий город">←</button>
-    <button class="slide-nav slide-nav-next" id="cityNext" aria-label="Следующий город">→</button>
+    <button class="slide-nav slide-nav-prev" id="cityPrev" aria-label="Предыдущий город">
+      <span class="slide-nav-arrow">←</span>
+      <span class="slide-nav-label" id="cityPrevLabel"></span>
+    </button>
+    <button class="slide-nav slide-nav-next" id="cityNext" aria-label="Следующий город">
+      <span class="slide-nav-label" id="cityNextLabel"></span>
+      <span class="slide-nav-arrow">→</span>
+    </button>
     <div class="slide-progress" id="cityProgress" aria-hidden="true"></div>
   </section>
 
