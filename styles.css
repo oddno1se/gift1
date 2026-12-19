@@ -300,7 +300,7 @@ body {
     linear-gradient(160deg, #3f5138 0%, #1a1a16 100%);
 }
 
-/* ===== СЛАЙДЕР ГОРОДОВ ===== */
+/* ===== СЛАЙДЕР ===== */
 .screen-three {
   position: relative;
   z-index: 1;
@@ -401,39 +401,54 @@ body {
   max-width: 520px;
 }
 
-/* Навигация по городам */
+/* ===== НАВИГАЦИЯ ПО ГОРОДАМ ===== */
 .slide-nav {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
   z-index: 4;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 253, 248, .25);
-  background: rgba(20, 20, 16, .35);
-  color: #fffdf8;
-  font-size: 18px;
-  cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity .3s ease, background .3s ease;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 253, 248, .45);
+  background: rgba(20, 20, 16, .55);
+  color: #fffdf8;
+  cursor: pointer;
+  opacity: .95;
+  transition: opacity .3s ease, background .3s ease, transform .3s ease;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
-.screen-three:hover .slide-nav,
-.screen-three:focus-within .slide-nav { opacity: 1; }
+.slide-nav:hover {
+  background: rgba(20, 20, 16, .75);
+  transform: translateY(-50%) scale(1.04);
+}
 
-.slide-nav:hover { background: rgba(20, 20, 16, .6); }
+.slide-nav-arrow {
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 500;
+}
+
+.slide-nav-label {
+  font: 500 12px "DM Sans", sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgba(255, 253, 248, .92);
+  white-space: nowrap;
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 .slide-nav-prev { left: 16px; }
 .slide-nav-next { right: 16px; }
 
 @media (hover: none) {
-  .slide-nav { opacity: .9; }
+  .slide-nav { opacity: 1; }
 }
 
 .slide-progress {
@@ -459,7 +474,7 @@ body {
 
 /* ===== ЗАГЛУШКИ ПОД ФОТО ===== */
 .city-pereslavl-1 { background-image: linear-gradient(135deg, #c9d3c0, #e8e0cf); }
-.city-vladimir-1  { background-image: url('images/vladimir.jpg'); }
+.city-vladimir-1  { background-image: linear-gradient(135deg, #c6d0c1, #e5ddcc); }
 .city-suzdal-1    { background-image: linear-gradient(135deg, #e0d2b6, #f2e8d2); }
 .city-rostov-1    { background-image: linear-gradient(135deg, #d8ccb4, #f0e7d5); }
 .city-yaroslavl-1 { background-image: linear-gradient(135deg, #b9c7b3, #ddd6c4); }
@@ -501,14 +516,18 @@ body {
     top: auto;
     bottom: 18px;
     transform: none;
-    width: 40px;
-    height: 40px;
-    font-size: 16px;
-    opacity: .9;
+    padding: 8px 12px;
+    border-radius: 12px;
+    opacity: .95;
   }
 
-  .slide-nav-prev { left: 18px; }
-  .slide-nav-next { right: 18px; }
+  .slide-nav:hover { transform: none; }
+
+  .slide-nav-arrow { font-size: 18px; }
+  .slide-nav-label { font-size: 10px; max-width: 110px; }
+
+  .slide-nav-prev { left: 14px; }
+  .slide-nav-next { right: 14px; }
 
   .slide-progress { top: 20px; }
 }
