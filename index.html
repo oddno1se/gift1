@@ -106,26 +106,159 @@
 
       <div class="ideas">
 
-        <article class="idea">
+        <article class="idea idea-cities">
           <div class="idea-head">
             <h4>Другой город</h4>
-            <div class="idea-controls">
-              <button class="idea-arrow" data-dir="-1" aria-label="Предыдущее фото">←</button>
-              <button class="idea-arrow" data-dir="1" aria-label="Следующее фото">→</button>
-            </div>
           </div>
-          <p class="idea-text">Старинные улицы, кафе, музеи. Владимир, Ярославль, Нижний Новгород — или любой другой город, куда давно хотелось.</p>
-          <div class="idea-carousel">
-            <div class="idea-track">
-              <figure class="idea-slide"><div class="idea-image city-nn"></div><figcaption>Нижний Новгород</figcaption></figure>
-              <figure class="idea-slide"><div class="idea-image city-vladimir"></div><figcaption>Владимир</figcaption></figure>
-              <figure class="idea-slide"><div class="idea-image city-yaroslavl"></div><figcaption>Ярославль</figcaption></figure>
+          <p class="idea-text">
+            Шесть городов в 2–5 часах от Фрязино — на два спокойных дня.
+            Старинные улицы, кафе, музеи и никаких бытовых хлопот.
+          </p>
+
+          <div class="cities">
+
+            <!-- Переславль-Залесский -->
+            <div class="city-card" data-carousel>
+              <div class="city-carousel">
+                <div class="city-track" data-track>
+                  <div class="city-photo city-pereslavl-1" data-slide></div>
+                  <div class="city-photo city-pereslavl-2" data-slide></div>
+                  <div class="city-photo city-pereslavl-3" data-slide></div>
+                </div>
+                <button class="city-arrow city-prev" data-dir="-1" aria-label="Предыдущее фото">←</button>
+                <button class="city-arrow city-next" data-dir="1" aria-label="Следующее фото">→</button>
+                <div class="city-dots" data-dots></div>
+              </div>
+              <div class="city-info">
+                <div class="city-head">
+                  <h4>Переславль-Залесский</h4>
+                  <span class="city-meta">190 км · ~2,5 ч</span>
+                </div>
+                <p class="city-desc">
+                  Тихий город на Плещеевом озере: древние монастыри, музей утюга и набережная, где приятно просто гулять.
+                </p>
+              </div>
             </div>
+
+            <!-- Владимир -->
+            <div class="city-card" data-carousel>
+              <div class="city-carousel">
+                <div class="city-track" data-track>
+                  <div class="city-photo city-vladimir-1" data-slide></div>
+                  <div class="city-photo city-vladimir-2" data-slide></div>
+                  <div class="city-photo city-vladimir-3" data-slide></div>
+                </div>
+                <button class="city-arrow city-prev" data-dir="-1" aria-label="Предыдущее фото">←</button>
+                <button class="city-arrow city-next" data-dir="1" aria-label="Следующее фото">→</button>
+                <div class="city-dots" data-dots></div>
+              </div>
+              <div class="city-info">
+                <div class="city-head">
+                  <h4>Владимир</h4>
+                  <span class="city-meta">200 км · ~2,5–3 ч</span>
+                </div>
+                <p class="city-desc">
+                  Золотые ворота, Успенский и Дмитриевский соборы — белокаменное наследие ЮНЕСКО. Удобная база для поездок по округе.
+                </p>
+              </div>
+            </div>
+
+            <!-- Суздаль -->
+            <div class="city-card" data-carousel>
+              <div class="city-carousel">
+                <div class="city-track" data-track>
+                  <div class="city-photo city-suzdal-1" data-slide></div>
+                  <div class="city-photo city-suzdal-2" data-slide></div>
+                  <div class="city-photo city-suzdal-3" data-slide></div>
+                </div>
+                <button class="city-arrow city-prev" data-dir="-1" aria-label="Предыдущее фото">←</button>
+                <button class="city-arrow city-next" data-dir="1" aria-label="Следующее фото">→</button>
+                <div class="city-dots" data-dots></div>
+              </div>
+              <div class="city-info">
+                <div class="city-head">
+                  <h4>Суздаль</h4>
+                  <span class="city-meta">230 км · ~3 ч</span>
+                </div>
+                <p class="city-desc">
+                  Город-заповедник: пряничные домики, монастыри и медовуха. В центре нет современной застройки — только история.
+                </p>
+              </div>
+            </div>
+
+            <!-- Ростов Великий -->
+            <div class="city-card" data-carousel>
+              <div class="city-carousel">
+                <div class="city-track" data-track>
+                  <div class="city-photo city-rostov-1" data-slide></div>
+                  <div class="city-photo city-rostov-2" data-slide></div>
+                  <div class="city-photo city-rostov-3" data-slide></div>
+                </div>
+                <button class="city-arrow city-prev" data-dir="-1" aria-label="Предыдущее фото">←</button>
+                <button class="city-arrow city-next" data-dir="1" aria-label="Следующее фото">→</button>
+                <div class="city-dots" data-dots></div>
+              </div>
+              <div class="city-info">
+                <div class="city-head">
+                  <h4>Ростов Великий</h4>
+                  <span class="city-meta">250 км · ~3–3,5 ч</span>
+                </div>
+                <p class="city-desc">
+                  Ростовский кремль, которого нет больше ни у одного города, и знаменитая финифть. Один из самых атмосферных городов Золотого кольца.
+                </p>
+              </div>
+            </div>
+
+            <!-- Ярославль -->
+            <div class="city-card" data-carousel>
+              <div class="city-carousel">
+                <div class="city-track" data-track>
+                  <div class="city-photo city-yaroslavl-1" data-slide></div>
+                  <div class="city-photo city-yaroslavl-2" data-slide></div>
+                  <div class="city-photo city-yaroslavl-3" data-slide></div>
+                </div>
+                <button class="city-arrow city-prev" data-dir="-1" aria-label="Предыдущее фото">←</button>
+                <button class="city-arrow city-next" data-dir="1" aria-label="Следующее фото">→</button>
+                <div class="city-dots" data-dots></div>
+              </div>
+              <div class="city-info">
+                <div class="city-head">
+                  <h4>Ярославль</h4>
+                  <span class="city-meta">300 км · ~3,5–4 ч</span>
+                </div>
+                <p class="city-desc">
+                  Столица Золотого кольца: Волга, Стрелка, набережная и один из старейших театров России. Город, где точно не будет скучно.
+                </p>
+              </div>
+            </div>
+
+            <!-- Нижний Новгород -->
+            <div class="city-card" data-carousel>
+              <div class="city-carousel">
+                <div class="city-track" data-track>
+                  <div class="city-photo city-nn-1" data-slide></div>
+                  <div class="city-photo city-nn-2" data-slide></div>
+                  <div class="city-photo city-nn-3" data-slide></div>
+                </div>
+                <button class="city-arrow city-prev" data-dir="-1" aria-label="Предыдущее фото">←</button>
+                <button class="city-arrow city-next" data-dir="1" aria-label="Следующее фото">→</button>
+                <div class="city-dots" data-dots></div>
+              </div>
+              <div class="city-info">
+                <div class="city-head">
+                  <h4>Нижний Новгород</h4>
+                  <span class="city-meta">430 км · ~5–5,5 ч</span>
+                </div>
+                <p class="city-desc">
+                  Столица Приволжья: Кремль, Чкаловская лестница, Большая Покровская и закаты над Волгой. Самый большой город из списка — если хочется масштаба и ресторанов.
+                </p>
+              </div>
+            </div>
+
           </div>
-          <div class="idea-dots" aria-hidden="true"></div>
         </article>
 
-        <article class="idea">
+        <article class="idea" data-carousel>
           <div class="idea-head">
             <h4>Домик за городом</h4>
             <div class="idea-controls">
@@ -135,16 +268,16 @@
           </div>
           <p class="idea-text">Тишина, природа, баня или горячий чан. Неспешные завтраки и вечера без планов.</p>
           <div class="idea-carousel">
-            <div class="idea-track">
-              <figure class="idea-slide"><div class="idea-image house-1"></div><figcaption>Дом в лесу</figcaption></figure>
-              <figure class="idea-slide"><div class="idea-image house-2"></div><figcaption>С баней и чаном</figcaption></figure>
-              <figure class="idea-slide"><div class="idea-image house-3"></div><figcaption>У воды</figcaption></figure>
+            <div class="idea-track" data-track>
+              <figure class="idea-slide" data-slide><div class="idea-image house-1"></div><figcaption>Дом в лесу</figcaption></figure>
+              <figure class="idea-slide" data-slide><div class="idea-image house-2"></div><figcaption>С баней и чаном</figcaption></figure>
+              <figure class="idea-slide" data-slide><div class="idea-image house-3"></div><figcaption>У воды</figcaption></figure>
             </div>
           </div>
-          <div class="idea-dots" aria-hidden="true"></div>
+          <div class="idea-dots" data-dots></div>
         </article>
 
-        <article class="idea">
+        <article class="idea" data-carousel>
           <div class="idea-head">
             <h4>Загородный отель</h4>
             <div class="idea-controls">
@@ -154,13 +287,13 @@
           </div>
           <p class="idea-text">Красивый номер, ресторан, бассейн или SPA. Всё уже готово, никаких бытовых хлопот.</p>
           <div class="idea-carousel">
-            <div class="idea-track">
-              <figure class="idea-slide"><div class="idea-image hotel-1"></div><figcaption>Номер</figcaption></figure>
-              <figure class="idea-slide"><div class="idea-image hotel-2"></div><figcaption>SPA и бассейн</figcaption></figure>
-              <figure class="idea-slide"><div class="idea-image hotel-3"></div><figcaption>Территория</figcaption></figure>
+            <div class="idea-track" data-track>
+              <figure class="idea-slide" data-slide><div class="idea-image hotel-1"></div><figcaption>Номер</figcaption></figure>
+              <figure class="idea-slide" data-slide><div class="idea-image hotel-2"></div><figcaption>SPA и бассейн</figcaption></figure>
+              <figure class="idea-slide" data-slide><div class="idea-image hotel-3"></div><figcaption>Территория</figcaption></figure>
             </div>
           </div>
-          <div class="idea-dots" aria-hidden="true"></div>
+          <div class="idea-dots" data-dots></div>
         </article>
 
       </div>
