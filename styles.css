@@ -506,7 +506,7 @@ body {
   .gate-text { font-size: 16px; }
   .gate-signature { font-size: 24px; }
 
-  .slide-content { padding: 0 22px 130px; max-width: 100%; }
+  .slide-content { padding: 0 22px 100px; max-width: 100%; }
   .slide-title { font-size: 38px; }
   .slide-text { font-size: 16px; line-height: 1.6; }
   .slide-kicker { font-size: 11px; letter-spacing: .14em; }
