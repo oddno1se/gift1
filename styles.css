@@ -459,7 +459,7 @@ body {
 
 /* ===== ЗАГЛУШКИ ПОД ФОТО ===== */
 .city-pereslavl-1 { background-image: linear-gradient(135deg, #c9d3c0, #e8e0cf); }
-.city-vladimir-1  { background-image: linear-gradient(135deg, #c6d0c1, #e5ddcc); }
+.city-vladimir-1  { background-image: url('images/vladimir.jpg'); }
 .city-suzdal-1    { background-image: linear-gradient(135deg, #e0d2b6, #f2e8d2); }
 .city-rostov-1    { background-image: linear-gradient(135deg, #d8ccb4, #f0e7d5); }
 .city-yaroslavl-1 { background-image: linear-gradient(135deg, #b9c7b3, #ddd6c4); }
