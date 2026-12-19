@@ -3,13 +3,13 @@ const screenTwo = document.getElementById('screen-two');
 const screenThree = document.getElementById('screen-three');
 
 let threeRevealed = false;
+let sliderInited = false;
 
 function revealThree() {
   if (threeRevealed) return;
   threeRevealed = true;
   screenThree.classList.remove('is-hidden');
   screenThree.classList.add('is-revealing');
-  initSlider();
 }
 
 // 1. Кнопка открывает второй экран
@@ -57,6 +57,9 @@ window.addEventListener('wheel', (e) => {
 
 // 3. Фулскрин-слайдер
 function initSlider() {
+  if (sliderInited) return;
+  sliderInited = true;
+
   const slides = Array.from(screenThree.querySelectorAll('.slide'));
   if (!slides.length) return;
 
@@ -98,12 +101,10 @@ function initSlider() {
     const dx = e.touches[0].clientX - startX;
     const dy = e.touches[0].clientY - startY;
 
-    // Определяем направление жеста один раз
     if (horizontal === null && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
       horizontal = Math.abs(dx) > Math.abs(dy);
     }
 
-    // Если свайп горизонтальный — не даём странице скроллиться
     if (horizontal === true && e.cancelable) {
       e.preventDefault();
     }
@@ -142,7 +143,6 @@ function initSlider() {
         btn.classList.add('is-active');
         const cls = btn.dataset.bg;
         if (cls) {
-          // Убираем все старые city-/house-/hotel- классы и ставим новый
           bg.className = 'slide-bg ' + cls;
         }
       });
@@ -151,4 +151,14 @@ function initSlider() {
 
   // Стартуем с первого слайда
   show(0);
+}
+
+// ВАЖНО: инициализируем слайдер сразу при загрузке,
+// а не только после revealThree — иначе экран 3 может
+// показаться без активного слайда (чёрный квадрат).
+initSlider();
+
+// На всякий случай — если экран 3 уже не скрыт при загрузке
+if (!screenThree.classList.contains('is-hidden')) {
+  revealThree();
 }
