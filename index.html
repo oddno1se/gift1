@@ -13,12 +13,12 @@
 </head>
 <body>
 
-  <!-- Снег: три слоя с разной скоростью -->
+  <!-- Снег -->
   <div class="snow snow-back" aria-hidden="true"></div>
   <div class="snow snow-mid" aria-hidden="true"></div>
   <div class="snow snow-front" aria-hidden="true"></div>
 
-  <!-- Гирлянда по верху -->
+  <!-- Гирлянда -->
   <div class="garland" aria-hidden="true">
     <span></span><span></span><span></span><span></span><span></span>
     <span></span><span></span><span></span><span></span><span></span>
@@ -28,7 +28,6 @@
   <!-- ЭКРАН 1 -->
   <section class="screen screen-one" id="screen-one">
     <div class="paper paper-one">
-
       <svg class="tree" viewBox="0 0 120 180" aria-hidden="true">
         <g fill="none" stroke="#2f3a2c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <path d="M60 12 L44 44 L52 44 L36 74 L46 74 L28 108 L44 108 L22 146 L98 146 L76 108 L92 108 L74 74 L84 74 L68 44 L76 44 Z"/>
@@ -70,38 +69,31 @@
     </div>
   </section>
 
-  <!-- ЭКРАН 2 -->
+  <!-- ЭКРАН 2: «Уикенд вдвоём» -->
   <section class="screen screen-two is-hidden" id="screen-two">
     <div class="paper">
       <div class="star" aria-hidden="true">✦</div>
-      <p class="lead">Уикэнд вдвоем</p>
+      <p class="lead">Уикенд вдвоём</p>
       <p class="hint">Листайте вниз</p>
     </div>
   </section>
 
-  <!-- ЭКРАН 3: фулскрин-лендинги -->
-  <section class="screen screen-three is-hidden" id="screen-three">
-
-    <!-- Слайд 0: интро -->
-    <article class="slide slide-intro">
-      <div class="slide-bg slide-bg-intro"></div>
-      <div class="slide-overlay"></div>
-      <div class="slide-content">
-        <p class="slide-kicker">Собственно, вот идея</p>
-        <h2 class="slide-title">Три варианта —<br>выбирайте сердцем</h2>
-        <p class="slide-text">
-          Можно уехать в другой город, снять домик за городом с баней или горячим чаном,
-          или отель, где за вас всё приготовят. Дата — за вами, бронь — на нас.
-        </p>
-        <div class="slide-swipe-hint">
-          <span>Листайте</span>
-          <span class="slide-swipe-arrow">→</span>
-        </div>
+  <!-- ВАРИАНТ 1: шлюз -->
+  <section class="gate is-hidden" id="gate-city">
+    <div class="gate-inner">
+      <p class="gate-kicker">Вариант №1</p>
+      <h2 class="gate-title">Другой город</h2>
+      <p class="gate-text">Шесть городов в 2–5 часах от Фрязино</p>
+      <div class="gate-hint">
+        <span>Листайте вниз</span>
+        <span class="gate-arrow">↓</span>
       </div>
-    </article>
+    </div>
+  </section>
 
-    <!-- Города -->
-    <article class="slide slide-city" data-city>
+  <!-- ГОРОДА: горизонтальный слайдер -->
+  <section class="screen-three is-hidden" id="screen-cities">
+    <div class="slide slide-city is-active">
       <div class="slide-bg city-pereslavl-1"></div>
       <div class="slide-overlay"></div>
       <div class="slide-content">
@@ -113,14 +105,9 @@
           где приятно просто гулять. Ближе всего — можно выехать в субботу утром без спешки.
         </p>
       </div>
-      <div class="slide-thumbs" data-thumbs>
-        <button class="slide-thumb is-active" data-bg="city-pereslavl-1" aria-label="Фото 1"></button>
-        <button class="slide-thumb" data-bg="city-pereslavl-2" aria-label="Фото 2"></button>
-        <button class="slide-thumb" data-bg="city-pereslavl-3" aria-label="Фото 3"></button>
-      </div>
-    </article>
+    </div>
 
-    <article class="slide slide-city" data-city>
+    <div class="slide slide-city">
       <div class="slide-bg city-vladimir-1"></div>
       <div class="slide-overlay"></div>
       <div class="slide-content">
@@ -132,14 +119,9 @@
           Удобная база для поездок по округе: Суздаль в 30 минутах.
         </p>
       </div>
-      <div class="slide-thumbs" data-thumbs>
-        <button class="slide-thumb is-active" data-bg="city-vladimir-1" aria-label="Фото 1"></button>
-        <button class="slide-thumb" data-bg="city-vladimir-2" aria-label="Фото 2"></button>
-        <button class="slide-thumb" data-bg="city-vladimir-3" aria-label="Фото 3"></button>
-      </div>
-    </article>
+    </div>
 
-    <article class="slide slide-city" data-city>
+    <div class="slide slide-city">
       <div class="slide-bg city-suzdal-1"></div>
       <div class="slide-overlay"></div>
       <div class="slide-content">
@@ -151,14 +133,9 @@
           В центре нет современной застройки — только история. Зимой особенно хорош.
         </p>
       </div>
-      <div class="slide-thumbs" data-thumbs>
-        <button class="slide-thumb is-active" data-bg="city-suzdal-1" aria-label="Фото 1"></button>
-        <button class="slide-thumb" data-bg="city-suzdal-2" aria-label="Фото 2"></button>
-        <button class="slide-thumb" data-bg="city-suzdal-3" aria-label="Фото 3"></button>
-      </div>
-    </article>
+    </div>
 
-    <article class="slide slide-city" data-city>
+    <div class="slide slide-city">
       <div class="slide-bg city-rostov-1"></div>
       <div class="slide-overlay"></div>
       <div class="slide-content">
@@ -170,14 +147,9 @@
           Один из самых атмосферных городов Золотого кольца.
         </p>
       </div>
-      <div class="slide-thumbs" data-thumbs>
-        <button class="slide-thumb is-active" data-bg="city-rostov-1" aria-label="Фото 1"></button>
-        <button class="slide-thumb" data-bg="city-rostov-2" aria-label="Фото 2"></button>
-        <button class="slide-thumb" data-bg="city-rostov-3" aria-label="Фото 3"></button>
-      </div>
-    </article>
+    </div>
 
-    <article class="slide slide-city" data-city>
+    <div class="slide slide-city">
       <div class="slide-bg city-yaroslavl-1"></div>
       <div class="slide-overlay"></div>
       <div class="slide-content">
@@ -189,14 +161,9 @@
           Город, где точно не будет скучно.
         </p>
       </div>
-      <div class="slide-thumbs" data-thumbs>
-        <button class="slide-thumb is-active" data-bg="city-yaroslavl-1" aria-label="Фото 1"></button>
-        <button class="slide-thumb" data-bg="city-yaroslavl-2" aria-label="Фото 2"></button>
-        <button class="slide-thumb" data-bg="city-yaroslavl-3" aria-label="Фото 3"></button>
-      </div>
-    </article>
+    </div>
 
-    <article class="slide slide-city" data-city>
+    <div class="slide slide-city">
       <div class="slide-bg city-nn-1"></div>
       <div class="slide-overlay"></div>
       <div class="slide-content">
@@ -208,15 +175,29 @@
           Самый большой город из списка — если хочется масштаба и ресторанов.
         </p>
       </div>
-      <div class="slide-thumbs" data-thumbs>
-        <button class="slide-thumb is-active" data-bg="city-nn-1" aria-label="Фото 1"></button>
-        <button class="slide-thumb" data-bg="city-nn-2" aria-label="Фото 2"></button>
-        <button class="slide-thumb" data-bg="city-nn-3" aria-label="Фото 3"></button>
-      </div>
-    </article>
+    </div>
 
-    <!-- Домик -->
-    <article class="slide slide-house" data-city>
+    <button class="slide-nav slide-nav-prev" id="cityPrev" aria-label="Предыдущий город">←</button>
+    <button class="slide-nav slide-nav-next" id="cityNext" aria-label="Следующий город">→</button>
+    <div class="slide-progress" id="cityProgress" aria-hidden="true"></div>
+  </section>
+
+  <!-- ВАРИАНТ 2: шлюз -->
+  <section class="gate is-hidden" id="gate-house">
+    <div class="gate-inner">
+      <p class="gate-kicker">Вариант №2</p>
+      <h2 class="gate-title">Загородный дом</h2>
+      <p class="gate-text">Тишина, природа, баня или горячий чан</p>
+      <div class="gate-hint">
+        <span>Листайте вниз</span>
+        <span class="gate-arrow">↓</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ДОМ: один слайд -->
+  <section class="screen-three is-hidden" id="screen-house">
+    <div class="slide slide-house is-active">
       <div class="slide-bg house-1"></div>
       <div class="slide-overlay"></div>
       <div class="slide-content">
@@ -228,15 +209,25 @@
           Можно найти дом в лесу, у воды или с баней — на два спокойных дня.
         </p>
       </div>
-      <div class="slide-thumbs" data-thumbs>
-        <button class="slide-thumb is-active" data-bg="house-1" aria-label="Фото 1"></button>
-        <button class="slide-thumb" data-bg="house-2" aria-label="Фото 2"></button>
-        <button class="slide-thumb" data-bg="house-3" aria-label="Фото 3"></button>
-      </div>
-    </article>
+    </div>
+  </section>
 
-    <!-- Отель -->
-    <article class="slide slide-hotel" data-city>
+  <!-- ВАРИАНТ 3: шлюз -->
+  <section class="gate is-hidden" id="gate-hotel">
+    <div class="gate-inner">
+      <p class="gate-kicker">Вариант №3</p>
+      <h2 class="gate-title">Загородный отель</h2>
+      <p class="gate-text">Номер, ресторан, бассейн или SPA</p>
+      <div class="gate-hint">
+        <span>Листайте вниз</span>
+        <span class="gate-arrow">↓</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ОТЕЛЬ: один слайд -->
+  <section class="screen-three is-hidden" id="screen-hotel">
+    <div class="slide slide-hotel is-active">
       <div class="slide-bg hotel-1"></div>
       <div class="slide-overlay"></div>
       <div class="slide-content">
@@ -248,33 +239,20 @@
           вам остаётся только отдыхать.
         </p>
       </div>
-      <div class="slide-thumbs" data-thumbs>
-        <button class="slide-thumb is-active" data-bg="hotel-1" aria-label="Фото 1"></button>
-        <button class="slide-thumb" data-bg="hotel-2" aria-label="Фото 2"></button>
-        <button class="slide-thumb" data-bg="hotel-3" aria-label="Фото 3"></button>
-      </div>
-    </article>
+    </div>
+  </section>
 
-    <!-- Финал -->
-    <article class="slide slide-final">
-      <div class="slide-bg slide-bg-final"></div>
-      <div class="slide-overlay"></div>
-      <div class="slide-content">
-        <p class="slide-kicker">Как это работает</p>
-        <h2 class="slide-title">Дата — ваша,<br>бронь — наша</h2>
-        <p class="slide-text">
-          Скажите, когда удобно, и мы всё забронируем. Место — любое из этих или своё.
-          Вам остаётся только собрать чемодан.
-        </p>
-        <p class="slide-signature">Саша и Катя</p>
-      </div>
-    </article>
-
-    <!-- Навигация по слайдам -->
-    <button class="slide-nav slide-nav-prev" id="slidePrev" aria-label="Предыдущий слайд">←</button>
-    <button class="slide-nav slide-nav-next" id="slideNext" aria-label="Следующий слайд">→</button>
-    <div class="slide-progress" id="slideProgress" aria-hidden="true"></div>
-
+  <!-- ФИНАЛ -->
+  <section class="gate gate-final is-hidden" id="gate-final">
+    <div class="gate-inner">
+      <p class="gate-kicker">Как это работает</p>
+      <h2 class="gate-title">Дата — ваша,<br>бронь — наша</h2>
+      <p class="gate-text">
+        Скажите, когда удобно, и мы всё забронируем. Место — любое из этих или своё.
+        Вам остаётся только собрать чемодан.
+      </p>
+      <p class="gate-signature">Саша и Катя</p>
+    </div>
   </section>
 
   <script src="script.js"></script>
