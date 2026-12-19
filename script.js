@@ -9,6 +9,7 @@ function revealThree() {
   threeRevealed = true;
   screenThree.classList.remove('is-hidden');
   screenThree.classList.add('is-revealing');
+  initSlider();
 }
 
 // 1. Кнопка открывает второй экран
@@ -54,56 +55,100 @@ window.addEventListener('wheel', (e) => {
   }
 }, { passive: true });
 
-// 3. Универсальные карусели (работают для .idea и .city-card)
-function initCarousel(root) {
-  const track = root.querySelector('[data-track]');
-  const slides = root.querySelectorAll('[data-slide]');
-  const dotsWrap = root.querySelector('[data-dots]');
-  const prev = root.querySelector('[data-dir="-1"]');
-  const next = root.querySelector('[data-dir="1"]');
+// 3. Фулскрин-слайдер
+function initSlider() {
+  const slides = Array.from(screenThree.querySelectorAll('.slide'));
+  if (!slides.length) return;
 
-  if (!track || !slides.length || !dotsWrap) return;
+  const progress = document.getElementById('slideProgress');
+  const prevBtn = document.getElementById('slidePrev');
+  const nextBtn = document.getElementById('slideNext');
 
-  const total = slides.length;
-  let index = 0;
+  let current = 0;
 
-  // Точки
-  const dots = [];
-  for (let i = 0; i < total; i++) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.setAttribute('aria-label', `Фото ${i + 1}`);
-    b.addEventListener('click', () => goTo(i));
-    dotsWrap.appendChild(b);
-    dots.push(b);
+  function show(i) {
+    current = (i + slides.length) % slides.length;
+    slides.forEach((s, si) => s.classList.toggle('is-active', si === current));
+    if (progress) {
+      progress.style.setProperty('--progress', `${((current + 1) / slides.length) * 100}%`);
+    }
   }
 
-  function goTo(i) {
-    index = (i + total) % total;
-    track.style.transform = `translateX(-${index * 100}%)`;
-    dots.forEach((d, di) => d.classList.toggle('is-active', di === index));
-  }
+  function next() { show(current + 1); }
+  function prev() { show(current - 1); }
 
-  if (prev) prev.addEventListener('click', () => goTo(index - 1));
-  if (next) next.addEventListener('click', () => goTo(index + 1));
+  if (prevBtn) prevBtn.addEventListener('click', prev);
+  if (nextBtn) nextBtn.addEventListener('click', next);
 
-  // Свайп
+  // Свайп по горизонтали
   let startX = 0;
-  let dragging = false;
+  let startY = 0;
+  let swiping = false;
+  let horizontal = null;
 
-  track.addEventListener('touchstart', (e) => {
+  screenThree.addEventListener('touchstart', (e) => {
     startX = e.touches[0].clientX;
-    dragging = true;
+    startY = e.touches[0].clientY;
+    swiping = true;
+    horizontal = null;
   }, { passive: true });
 
-  track.addEventListener('touchend', (e) => {
-    if (!dragging) return;
-    dragging = false;
+  screenThree.addEventListener('touchmove', (e) => {
+    if (!swiping) return;
+    const dx = e.touches[0].clientX - startX;
+    const dy = e.touches[0].clientY - startY;
+
+    // Определяем направление жеста один раз
+    if (horizontal === null && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
+      horizontal = Math.abs(dx) > Math.abs(dy);
+    }
+
+    // Если свайп горизонтальный — не даём странице скроллиться
+    if (horizontal === true && e.cancelable) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  screenThree.addEventListener('touchend', (e) => {
+    if (!swiping) return;
+    swiping = false;
+
     const dx = e.changedTouches[0].clientX - startX;
-    if (Math.abs(dx) > 40) goTo(index + (dx < 0 ? 1 : -1));
+    const dy = e.changedTouches[0].clientY - startY;
+
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) next();
+      else prev();
+    }
   }, { passive: true });
 
-  goTo(0);
-}
+  // Клавиатура
+  window.addEventListener('keydown', (e) => {
+    if (screenThree.classList.contains('is-hidden')) return;
+    if (e.key === 'ArrowRight') next();
+    if (e.key === 'ArrowLeft') prev();
+  });
 
-document.querySelectorAll('[data-carousel]').forEach(initCarousel);
+  // Переключение фото внутри слайда (миниатюры)
+  document.querySelectorAll('[data-thumbs]').forEach((thumbs) => {
+    const slide = thumbs.closest('.slide');
+    const bg = slide ? slide.querySelector('.slide-bg') : null;
+    if (!bg) return;
+
+    const buttons = Array.from(thumbs.querySelectorAll('.slide-thumb'));
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        const cls = btn.dataset.bg;
+        if (cls) {
+          // Убираем все старые city-/house-/hotel- классы и ставим новый
+          bg.className = 'slide-bg ' + cls;
+        }
+      });
+    });
+  });
+
+  // Стартуем с первого слайда
+  show(0);
+}
