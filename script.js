@@ -1,16 +1,5 @@
 const openBtn = document.getElementById('openGift');
 
-// Порядок «шлюзов» и блоков, которые они открывают
-const STEPS = [
-  { gate: 'gate-city',   target: 'screen-cities' },
-  { gate: 'gate-house',  target: 'screen-house'  },
-  { gate: 'gate-hotel',  target: 'screen-hotel'  },
-  { gate: 'gate-final',  target: null /* финал — просто показать */ }
-];
-
-let threeRevealed = false;
-let citySliderInited = false;
-
 // ===== 1. Открытие второго экрана =====
 openBtn.addEventListener('click', () => {
   const screenTwo = document.getElementById('screen-two');
@@ -30,14 +19,13 @@ function armScrollGate(elementId, onReveal) {
   function trigger() {
     if (armed) return;
     armed = true;
+    window.removeEventListener('wheel', wheelHandler);
     onReveal();
   }
 
-  // Колесо
   const wheelHandler = (e) => {
     if (e.deltaY > 0) {
       const rect = el.getBoundingClientRect();
-      // Если блок уже почти уехал вверх или мы в его нижней части
       if (rect.bottom <= window.innerHeight + 120 || rect.top < -rect.height * 0.2) {
         trigger();
       }
@@ -45,7 +33,6 @@ function armScrollGate(elementId, onReveal) {
   };
   window.addEventListener('wheel', wheelHandler, { passive: true });
 
-  // Свайп (touch)
   let startY = 0;
   el.addEventListener('touchstart', (e) => {
     startY = e.touches[0].clientY;
@@ -56,25 +43,15 @@ function armScrollGate(elementId, onReveal) {
     if (delta > 60) trigger();
   }, { passive: true });
 
-  // Клавиатура
   window.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown' || e.key === 'PageDown') trigger();
   });
-
-  // Отключаем слушатели после срабатывания
-  const cleanup = () => {
-    window.removeEventListener('wheel', wheelHandler);
-  };
-  const origTrigger = trigger;
-  trigger = () => {
-    if (armed) return;
-    armed = true;
-    cleanup();
-    onReveal();
-  };
 }
 
-// ===== 3. Открытие первого шлюза =====
+// ===== 3. Цепочка открытий =====
+let threeRevealed = false;
+let citySliderInited = false;
+
 function revealFirstGate() {
   if (threeRevealed) return;
   threeRevealed = true;
@@ -83,10 +60,8 @@ function revealFirstGate() {
   armScrollGate('gate-city', () => revealCities());
 }
 
-// ===== 4. Открытие городов =====
 function revealCities() {
   document.getElementById('screen-cities').classList.remove('is-hidden');
-  // Сразу при открытии городов — готовим шлюз к дому
   armScrollGate('screen-cities', () => revealHouseGate());
 }
 
@@ -114,7 +89,7 @@ function revealFinal() {
   document.getElementById('gate-final').classList.remove('is-hidden');
 }
 
-// ===== 5. Горизонтальный слайдер городов =====
+// ===== 4. Горизонтальный слайдер городов =====
 function initCitySlider() {
   if (citySliderInited) return;
   citySliderInited = true;
@@ -128,14 +103,31 @@ function initCitySlider() {
   const progress = document.getElementById('cityProgress');
   const prevBtn = document.getElementById('cityPrev');
   const nextBtn = document.getElementById('cityNext');
+  const prevLabel = document.getElementById('cityPrevLabel');
+  const nextLabel = document.getElementById('cityNextLabel');
+
+  // Берём названия городов из заголовков слайдов
+  const cityNames = slides.map((s) => {
+    const t = s.querySelector('.slide-title');
+    return t ? t.textContent.replace(/\s+/g, ' ').trim() : '';
+  });
 
   let current = 0;
 
   function show(i) {
     current = (i + slides.length) % slides.length;
     slides.forEach((s, si) => s.classList.toggle('is-active', si === current));
+
     if (progress) {
       progress.style.setProperty('--progress', `${((current + 1) / slides.length) * 100}%`);
+    }
+
+    // Подписи: предыдущий и следующий город (циклически)
+    if (prevLabel) {
+      prevLabel.textContent = cityNames[(current - 1 + slides.length) % slides.length];
+    }
+    if (nextLabel) {
+      nextLabel.textContent = cityNames[(current + 1) % slides.length];
     }
   }
 
