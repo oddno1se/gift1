@@ -151,7 +151,7 @@ body {
   width: 100%;
   text-align: center;
   padding: 0 24px;
-  margin-bottom: 50px; /* место под нижний блок */
+  margin-bottom: 20px; /* место под нижний блок */
   text-shadow:
     0 2px 24px rgba(0, 0, 0, .65),
     0 1px 4px rgba(0, 0, 0, .8);
@@ -177,7 +177,7 @@ body {
   right: 0;
   bottom: 0;
   z-index: 3;
-  padding: 8px 20px 12px;
+  padding: 4px 20px 8px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -191,7 +191,7 @@ body {
   left: 0;
   right: 0;
   bottom: 100%;
-  height: 20px;
+  height: 12px;
   pointer-events: none;
   background: linear-gradient(
     180deg,
@@ -401,7 +401,7 @@ body {
   border: 0;
   padding: 0;
   cursor: pointer;
-  margin: 12px auto 0;
+  margin: 0 auto;
   transition: transform .3s ease;
   animation: giftFloat 3.2s ease-in-out infinite;
   transform-origin: center;
@@ -811,7 +811,7 @@ body {
   }
 
   .screen-one-content {
-    margin-bottom: 40px;
+    margin-bottom: 12px;
     padding: 0 20px;
   }
 
@@ -826,7 +826,7 @@ body {
   }
 
   .screen-one-bottom {
-    padding: 6px 16px 10px;
+    padding: 2px 16px 6px;
   }
 
   .gift-svg { width: 110px; }
