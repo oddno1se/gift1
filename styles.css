@@ -334,11 +334,17 @@ body {
   background-repeat: no-repeat;
   background-color: #1a1a16;
   transform: scale(1.6);
-  transition: transform 6s cubic-bezier(.22,.61,.36,1);
   will-change: transform;
 }
 
-.slide.is-active .slide-bg { transform: scale(1); }
+.slide.is-active .slide-bg {
+  animation: zoomOut 6s cubic-bezier(.22,.61,.36,1) forwards;
+}
+
+@keyframes zoomOut {
+  from { transform: scale(1.6); }
+  to   { transform: scale(1); }
+}
 
 .slide-overlay {
   position: absolute;
