@@ -473,15 +473,26 @@ body {
 }
 
 /* ===== ЗАГЛУШКИ ПОД ФОТО ===== */
-.city-pereslavl-1 { background-image: url('images/pereslavl.jpg'); }
-.city-vladimir-1  { background-image: url('images/vladimir.jpg'); }
-.city-suzdal-1    { background-image: url('images/suzdal.jpg'); }
-.city-rostov-1    { background-image: url('images/rostov.jpg'); }
-.city-yaroslavl-1 { background-image: url('images/yar.jpg'); }
-.city-nn-1        { background-image: url('images/nn.jpg'); }
+.city-pereslavl-1 { background-image: url('images/city/pereslavl.jpg'); }
+.city-vladimir-1  { background-image: url('images/city/vladimir2.jpg'); }
+.city-suzdal-1    { background-image: url('images/city/suzdal2.jpg'); }
+.city-rostov-1    { background-image: url('images/city/rostov2.jpg'); }
+.city-yaroslavl-1 { background-image: url('images/city/yar2.jpg'); }
+.city-nn-1        { background-image: url('images/city/nn2.jpg'); }
 
-.house-1 { background-image: linear-gradient(135deg, #b7c2a8, #e3d9c3); }
-.hotel-1 { background-image: linear-gradient(135deg, #d8ccb4, #f0e7d5); }
+.house-1 { background-image: url('images/dom/dom1.jpg'); }
+.house-1 { background-image: url('images/dom/dom11.jpg'); }
+.house-1 { background-image: url('images/dom/dom2.jpg'); }
+.house-1 { background-image: url('images/dom/dom3.jpg'); }
+.house-1 { background-image: url('images/dom/dom4.jpg'); }
+.house-1 { background-image: url('images/dom/dom5.jpg'); }
+
+.hotel-1 { background-image: url('images/hotel/hotel1.jpg'); }
+.hotel-1 { background-image: url('images/hotel/hotel2.jpg'); }
+.hotel-1 { background-image: url('images/hotel/hotel3.jpg'); }
+.hotel-1 { background-image: url('images/hotel/hotel4.jpg'); }
+.hotel-1 { background-image: url('images/hotel/hotel5.jpg'); }
+.hotel-1 { background-image: url('images/hotel/hotel6.jpg'); }
 
 /* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
 @media (max-width: 720px) {
