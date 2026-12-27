@@ -61,7 +61,9 @@ function revealFirstGate() {
 }
 
 function revealCities() {
+  document.getElementById('gate-city').classList.add('is-hidden');
   document.getElementById('screen-cities').classList.remove('is-hidden');
+  window.scrollTo({ top: 0, behavior: 'instant' });
   armScrollGate('screen-cities', () => revealHouseGate());
 }
 
@@ -71,8 +73,10 @@ function revealHouseGate() {
 }
 
 function revealHouse() {
+  document.getElementById('gate-house').classList.add('is-hidden');
   document.getElementById('screen-house').classList.remove('is-hidden');
   initHouseSlider();
+  window.scrollTo({ top: 0, behavior: 'instant' });
   armScrollGate('screen-house', () => revealHotelGate());
 }
 
@@ -82,13 +86,17 @@ function revealHotelGate() {
 }
 
 function revealHotel() {
+  document.getElementById('gate-hotel').classList.add('is-hidden');
   document.getElementById('screen-hotel').classList.remove('is-hidden');
   initHotelSlider();
+  window.scrollTo({ top: 0, behavior: 'instant' });
   armScrollGate('screen-hotel', () => revealFinal());
 }
 
 function revealFinal() {
+  document.getElementById('screen-hotel').classList.add('is-hidden');
   document.getElementById('gate-final').classList.remove('is-hidden');
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 // ===== 4. Универсальный горизонтальный слайдер =====
