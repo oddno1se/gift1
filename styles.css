@@ -374,22 +374,6 @@ body {
     0 1px 3px rgba(0, 0, 0, .75);
 }
 
-/* Мягкое тёмное пятно позади блока текста */
-.slide-content::before {
-  content: "";
-  position: absolute;
-  inset: -40px -32px -48px -32px;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse 100% 95% at 35% 55%,
-    rgba(10, 10, 8, .55) 0%,
-    rgba(10, 10, 8, .30) 55%,
-    transparent 82%
-  );
-  border-radius: 32px;
-}
-
 .slide.is-active .slide-content {
   transform: translateY(0);
   opacity: 1;
@@ -422,11 +406,29 @@ body {
 }
 
 .slide-text {
+  position: relative;
   font-size: 17px;
   line-height: 1.65;
-  color: rgba(255, 253, 248, .88);
+  color: rgba(255, 253, 248, .92);
   margin: 0;
   max-width: 520px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  text-shadow:
+    0 1px 8px rgba(0, 0, 0, .55),
+    0 1px 2px rgba(0, 0, 0, .7);
+}
+
+/* Мягкая тёмная подложка ровно под текстом */
+.slide-text::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(10, 10, 8, .42);
+  border-radius: 10px;
+  filter: blur(10px);
+  pointer-events: none;
 }
 
 /* ===== НАВИГАЦИЯ ПО ГОРОДАМ ===== */
@@ -566,7 +568,11 @@ body {
   .garland span { width: 5px; height: 5px; margin-top: 4px; }
 
   .gate-title { font-size: 40px; }
-  .gate-text { font-size: 16px; }
+  .slide-text {
+    font-size: 16px;
+    line-height: 1.6;
+    padding: 6px 12px;
+  }
   .gate-signature { font-size: 24px; }
 
   .slide-content { padding: 0 22px 150px; max-width: 100%; }
