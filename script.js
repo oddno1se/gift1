@@ -229,3 +229,25 @@ function initHotelSlider() {
     progressId: 'hotelProgress',
   });
 }
+
+// ===== 6. Разбивка заголовка «Уикенд вдвоём» на буквы =====
+function setupWeekendTyping() {
+  const title = document.getElementById('weekendTitle');
+  if (!title || title.dataset.typed === '1') return;
+  title.dataset.typed = '1';
+
+  const text = title.textContent.trim();
+  title.textContent = '';
+  title.setAttribute('aria-label', text);
+
+  Array.from(text).forEach((ch, i) => {
+    const span = document.createElement('span');
+    span.className = 'weekend-char';
+    span.setAttribute('aria-hidden', 'true');
+    span.textContent = ch === ' ' ? '\u00A0' : ch;
+    span.style.setProperty('--i', i);
+    title.appendChild(span);
+  });
+}
+
+setupWeekendTyping();
