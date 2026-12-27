@@ -10,6 +10,9 @@ openBtn.addEventListener('click', () => {
 });
 
 // ===== 2. Общий механизм «доскроллил до конца → открыть следующий» =====
+let lastTriggerTime = 0;
+const COOLDOWN = 400;
+
 function armScrollGate(elementId, onReveal) {
   const el = document.getElementById(elementId);
   if (!el) return;
@@ -27,7 +30,10 @@ function armScrollGate(elementId, onReveal) {
 
   function trigger() {
     if (armed) return;
+    const now = Date.now();
+    if (now - lastTriggerTime < COOLDOWN) return;
     armed = true;
+    lastTriggerTime = now;
     window.removeEventListener('wheel', wheelHandler);
     onReveal();
   }
@@ -54,23 +60,24 @@ function armScrollGate(elementId, onReveal) {
 
 // ===== 3. Цепочка открытий =====
 let threeRevealed = false;
-let citySliderInited = false;
 
 function revealFirstGate() {
   if (threeRevealed) return;
   threeRevealed = true;
+  document.getElementById('screen-two').classList.add('is-hidden');
   document.getElementById('gate-city').classList.remove('is-hidden');
-  initCitySlider();
   armScrollGate('gate-city', () => revealCities());
 }
 
 function revealCities() {
   document.getElementById('gate-city').classList.add('is-hidden');
   document.getElementById('screen-cities').classList.remove('is-hidden');
+  requestAnimationFrame(() => initCitySlider());
   armScrollGate('screen-cities', () => revealHouseGate());
 }
 
 function revealHouseGate() {
+  document.getElementById('screen-cities').classList.add('is-hidden');
   document.getElementById('gate-house').classList.remove('is-hidden');
   armScrollGate('gate-house', () => revealHouse());
 }
@@ -78,11 +85,12 @@ function revealHouseGate() {
 function revealHouse() {
   document.getElementById('gate-house').classList.add('is-hidden');
   document.getElementById('screen-house').classList.remove('is-hidden');
-  initHouseSlider();
+  requestAnimationFrame(() => initHouseSlider());
   armScrollGate('screen-house', () => revealHotelGate());
 }
 
 function revealHotelGate() {
+  document.getElementById('screen-house').classList.add('is-hidden');
   document.getElementById('gate-hotel').classList.remove('is-hidden');
   armScrollGate('gate-hotel', () => revealHotel());
 }
@@ -90,7 +98,7 @@ function revealHotelGate() {
 function revealHotel() {
   document.getElementById('gate-hotel').classList.add('is-hidden');
   document.getElementById('screen-hotel').classList.remove('is-hidden');
-  initHotelSlider();
+  requestAnimationFrame(() => initHotelSlider());
   armScrollGate('screen-hotel', () => revealFinal());
 }
 
@@ -116,7 +124,6 @@ function initSlider(config) {
   const prevLabel = prevLabelId ? document.getElementById(prevLabelId) : null;
   const nextLabel = nextLabelId ? document.getElementById(nextLabelId) : null;
 
-  // Названия берём из заголовков слайдов (нужны только если есть подписи)
   const slideNames = slides.map((s) => {
     const t = s.querySelector('.slide-title');
     return t ? t.textContent.replace(/\s+/g, ' ').trim() : '';
@@ -146,7 +153,6 @@ function initSlider(config) {
   if (prevBtn) prevBtn.addEventListener('click', prev);
   if (nextBtn) nextBtn.addEventListener('click', next);
 
-  // Свайп по горизонтали
   let startX = 0;
   let startY = 0;
   let swiping = false;
@@ -186,7 +192,6 @@ function initSlider(config) {
     }
   }, { passive: true });
 
-  // Клавиатура — только когда секция видна
   window.addEventListener('keydown', (e) => {
     if (root.classList.contains('is-hidden')) return;
     if (e.key === 'ArrowRight') next();
@@ -196,7 +201,6 @@ function initSlider(config) {
   show(0);
 }
 
-// ===== 5. Инициализация всех слайдеров =====
 function initCitySlider() {
   initSlider({
     rootId: 'screen-cities',
