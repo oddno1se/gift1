@@ -329,11 +329,13 @@ body {
 .slide-bg {
   position: absolute;
   inset: 0;
-  background-size: cover;
+  background-size: contain;
   background-position: center;
-  background-color: #2a2a24;
-  transform: scale(1.04);
-  transition: transform 6s ease;
+  background-repeat: no-repeat;
+  background-color: #1a1a16;
+  transform: scale(1.08);
+  transition: transform 6s cubic-bezier(.22,.61,.36,1);
+  will-change: transform;
 }
 
 .slide.is-active .slide-bg { transform: scale(1); }
@@ -343,9 +345,9 @@ body {
   inset: 0;
   background:
     linear-gradient(180deg,
-      rgba(20, 20, 16, .25) 0%,
-      rgba(20, 20, 16, .45) 35%,
-      rgba(20, 20, 16, .85) 100%);
+      rgba(20, 20, 16, .04) 0%,
+      rgba(20, 20, 16, .08) 40%,
+      rgba(20, 20, 16, .38) 100%);
   pointer-events: none;
 }
 
