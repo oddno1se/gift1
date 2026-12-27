@@ -9,12 +9,21 @@ openBtn.addEventListener('click', () => {
   armScrollGate('screen-two', () => revealFirstGate());
 });
 
-// ===== 2. Общий механизм «проскроллил вниз → открыть следующий» =====
+// ===== 2. Общий механизм «доскроллил до конца → открыть следующий» =====
 function armScrollGate(elementId, onReveal) {
   const el = document.getElementById(elementId);
   if (!el) return;
 
   let armed = false;
+
+  function isAtBottom() {
+    const docHeight = Math.max(
+      document.body.scrollHeight,
+      document.documentElement.scrollHeight
+    );
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
+    return (window.innerHeight + scrollTop) >= (docHeight - 2);
+  }
 
   function trigger() {
     if (armed) return;
@@ -24,12 +33,7 @@ function armScrollGate(elementId, onReveal) {
   }
 
   const wheelHandler = (e) => {
-    if (e.deltaY > 0) {
-      const rect = el.getBoundingClientRect();
-      if (rect.bottom <= window.innerHeight + 120 || rect.top < -rect.height * 0.2) {
-        trigger();
-      }
-    }
+    if (e.deltaY > 0 && isAtBottom()) trigger();
   };
   window.addEventListener('wheel', wheelHandler, { passive: true });
 
@@ -40,11 +44,11 @@ function armScrollGate(elementId, onReveal) {
 
   el.addEventListener('touchmove', (e) => {
     const delta = startY - e.touches[0].clientY;
-    if (delta > 60) trigger();
+    if (delta > 60 && isAtBottom()) trigger();
   }, { passive: true });
 
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown' || e.key === 'PageDown') trigger();
+    if ((e.key === 'ArrowDown' || e.key === 'PageDown') && isAtBottom()) trigger();
   });
 }
 
@@ -61,6 +65,7 @@ function revealFirstGate() {
 }
 
 function revealCities() {
+  document.getElementById('gate-city').classList.add('is-hidden');
   document.getElementById('screen-cities').classList.remove('is-hidden');
   armScrollGate('screen-cities', () => revealHouseGate());
 }
@@ -71,6 +76,7 @@ function revealHouseGate() {
 }
 
 function revealHouse() {
+  document.getElementById('gate-house').classList.add('is-hidden');
   document.getElementById('screen-house').classList.remove('is-hidden');
   initHouseSlider();
   armScrollGate('screen-house', () => revealHotelGate());
@@ -82,6 +88,7 @@ function revealHotelGate() {
 }
 
 function revealHotel() {
+  document.getElementById('gate-hotel').classList.add('is-hidden');
   document.getElementById('screen-hotel').classList.remove('is-hidden');
   initHotelSlider();
   armScrollGate('screen-hotel', () => revealFinal());
@@ -90,7 +97,6 @@ function revealHotel() {
 function revealFinal() {
   document.getElementById('screen-hotel').classList.add('is-hidden');
   document.getElementById('gate-final').classList.remove('is-hidden');
-  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 // ===== 4. Универсальный горизонтальный слайдер =====
