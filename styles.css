@@ -333,7 +333,7 @@ body {
   background-position: center;
   background-repeat: no-repeat;
   background-color: #1a1a16;
-  transform: scale(1.4);
+  transform: scale(1.6);
   transition: transform 6s cubic-bezier(.22,.61,.36,1);
   will-change: transform;
 }
