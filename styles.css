@@ -284,23 +284,18 @@ body {
   overflow: hidden;
 }
 
-/* ===== ЁЛКА ===== */
-.tree {
-  position: absolute;
-  right: -10px;
-  bottom: -10px;
-  width: 150px;
-  height: 225px;
-  opacity: .9;
+/* ===== КАРТИНКА-ЁЛКА НА ПЕРВОМ ЭКРАНЕ ===== */
+.tree-img {
+  display: block;
+  margin: 0 auto 24px;
+  max-width: 100%;
+  height: auto;
+  max-height: 220px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 10px;
   pointer-events: none;
-}
-
-/* ===== ЗВЁЗДОЧКА ===== */
-.star {
-  color: #c2a45a;
-  font-size: 18px;
-  margin-bottom: 18px;
-  letter-spacing: .2em;
+  user-select: none;
 }
 
 /* ===== ТИПОГРАФИКА ===== */
@@ -328,8 +323,9 @@ body {
 }
 
 /* ===== ПОДАРОК-КНОПКА ===== */
+/* ===== ПОДАРОК-КНОПКА ===== */
 .gift-button {
-  display: inline-flex;
+  display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
@@ -337,21 +333,51 @@ body {
   border: 0;
   padding: 0;
   cursor: pointer;
-  margin-top: 12px;
+  margin: 12px auto 0;
   transition: transform .3s ease;
+  animation: giftFloat 3.2s ease-in-out infinite;
+  transform-origin: center;
 }
 
-.gift-button:hover { transform: translateY(-3px); }
+@keyframes giftFloat {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50%      { transform: translateY(-6px) rotate(1.5deg); }
+}
+
+.gift-button:hover {
+  animation-play-state: paused;
+  transform: translateY(-4px) scale(1.04);
+}
+
+.gift-button:active {
+  transform: translateY(0) scale(.98);
+}
 
 .gift-svg {
   width: 130px;
   height: auto;
   filter: drop-shadow(0 8px 18px rgba(63,81,56,.22));
   transition: filter .3s ease;
+  animation: giftGlow 3.2s ease-in-out infinite;
+}
+
+@keyframes giftGlow {
+  0%, 100% { filter: drop-shadow(0 8px 18px rgba(63,81,56,.22)); }
+  50%      { filter: drop-shadow(0 12px 26px rgba(194,164,90,.45)); }
 }
 
 .gift-button:hover .gift-svg {
   filter: drop-shadow(0 12px 22px rgba(63,81,56,.32));
+  animation-play-state: paused;
+}
+
+.gift-label {
+  font: 500 12px "DM Sans", sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #3f5138;
+  border-bottom: 1px solid rgba(63,81,56,.35);
+  padding-bottom: 4px;
 }
 
 .gift-label {
@@ -696,14 +722,6 @@ body {
   .hand { font-size: 34px; }
   .lead { font-size: 16px; }
 
-  .tree {
-    width: 110px;
-    height: 165px;
-    right: -14px;
-    bottom: -14px;
-    opacity: .75;
-  }
-
   .gift-svg { width: 110px; }
 
   .garland { height: 20px; }
@@ -713,6 +731,13 @@ body {
     font-size: 44px;
     margin-bottom: 32px;
   }
+
+  .tree-img {
+    max-height: 160px;
+    margin-bottom: 18px;
+  }
+
+  .gift-svg { width: 110px; }
 
   .gate-title { font-size: 40px; }
   .slide-text {
