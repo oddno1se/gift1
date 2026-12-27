@@ -102,7 +102,7 @@ body {
   .garland span { animation: none; }
 }
 
-/* ===== ЭКРАНЫ 1 и 2 ===== */
+/* ===== ЭКРАН 1 и 2: общая база ===== */
 .screen-one,
 .screen-two {
   position: relative;
@@ -112,6 +112,75 @@ body {
   align-items: center;
   justify-content: center;
   padding: 60px 24px;
+}
+
+/* ===== ЭКРАН 1: ёлка на весь экран ===== */
+.screen-one {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Фон-ёлка */
+.tree-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('images/tree.jpg');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #1a1a16;
+}
+
+@keyframes treeZoomOut {
+  from { transform: scale(1.06); }
+  to   { transform: scale(1); }
+}
+
+/* Текст поверх ёлки */
+.screen-one-content {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+  width: 100%;
+  text-align: center;
+  padding: 0 24px;
+  margin-bottom: 96px; /* место под нижний блок */
+  text-shadow:
+    0 2px 24px rgba(0, 0, 0, .65),
+    0 1px 4px rgba(0, 0, 0, .8);
+}
+
+.screen-one-content .hand {
+  color: #fffdf8;
+  font-size: 52px;
+  line-height: 1.1;
+  margin: 0 0 20px;
+}
+
+.screen-one-content .lead {
+  color: rgba(255, 253, 248, .92);
+  font-size: 18px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* Нижний блок с подарком — на «асфальте» */
+.screen-one-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 22px 24px 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #1a1a16;
+  border-top: 1px solid rgba(224, 196, 124, .18);
 }
 
 /* ===== ЭКРАН 2: «Уикенд вдвоём» ===== */
@@ -277,25 +346,6 @@ body {
     0 12px 40px rgba(80, 70, 50, .08);
   border: 1px solid rgba(190, 170, 120, .18);
   position: relative;
-}
-
-.paper-one {
-  position: relative;
-  overflow: hidden;
-}
-
-/* ===== КАРТИНКА-ЁЛКА НА ПЕРВОМ ЭКРАНЕ ===== */
-.tree-img {
-  display: block;
-  margin: 0 auto 24px;
-  max-width: 100%;
-  height: auto;
-  max-height: 220px;
-  width: auto;
-  object-fit: contain;
-  border-radius: 10px;
-  pointer-events: none;
-  user-select: none;
 }
 
 /* ===== ТИПОГРАФИКА ===== */
@@ -732,9 +782,23 @@ body {
     margin-bottom: 32px;
   }
 
-  .tree-img {
-    max-height: 160px;
-    margin-bottom: 18px;
+  .screen-one-content {
+    margin-bottom: 80px;
+    padding: 0 20px;
+  }
+
+  .screen-one-content .hand {
+    font-size: 36px;
+    margin-bottom: 16px;
+  }
+
+  .screen-one-content .lead {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .screen-one-bottom {
+    padding: 16px 20px 22px;
   }
 
   .gift-svg { width: 110px; }
