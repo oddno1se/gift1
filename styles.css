@@ -124,7 +124,7 @@ body {
   justify-content: center;
 }
 
-/* Фон-ёлка */
+/* Фон-ёлка — по аналогии со слайдами */
 .tree-bg {
   position: absolute;
   inset: 0;
@@ -133,6 +133,14 @@ body {
   background-position: center;
   background-repeat: no-repeat;
   background-color: #1a1a16;
+  transform: scale(1.06);
+  will-change: transform;
+  animation: treeZoomOut 8s cubic-bezier(.22,.61,.36,1) forwards;
+}
+
+@keyframes treeZoomOut {
+  from { transform: scale(1.06); }
+  to   { transform: scale(1); }
 }
 
 /* Текст поверх ёлки */
