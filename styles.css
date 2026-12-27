@@ -225,7 +225,7 @@ body {
 .gate {
   position: relative;
   z-index: 1;
-  min-height: 45svh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
