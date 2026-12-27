@@ -451,6 +451,30 @@ body {
   .slide-nav { opacity: 1; }
 }
 
+/* Кнопки-иконки без подписей (дом, отель) */
+.slide-nav-icon {
+  padding: 12px 16px;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+  min-width: 48px;
+  min-height: 48px;
+  justify-content: center;
+}
+
+.slide-nav-icon .slide-nav-arrow {
+  font-size: 20px;
+}
+
+@media (max-width: 720px) {
+  .slide-nav-icon {
+    padding: 8px 12px;
+    min-width: 42px;
+    min-height: 42px;
+    font-size: 18px;
+  }
+}
+
 .slide-progress {
   position: absolute;
   top: 26px;
@@ -481,18 +505,18 @@ body {
 .city-nn-1        { background-image: url('images/city/nn2.jpg'); }
 
 .house-1 { background-image: url('images/dom/dom1.jpg'); }
-.house-1 { background-image: url('images/dom/dom11.jpg'); }
-.house-1 { background-image: url('images/dom/dom2.jpg'); }
-.house-1 { background-image: url('images/dom/dom3.jpg'); }
-.house-1 { background-image: url('images/dom/dom4.jpg'); }
-.house-1 { background-image: url('images/dom/dom5.jpg'); }
+.house-2 { background-image: url('images/dom/dom11.jpg'); }
+.house-3 { background-image: url('images/dom/dom2.jpg'); }
+.house-4 { background-image: url('images/dom/dom3.jpg'); }
+.house-5 { background-image: url('images/dom/dom4.jpg'); }
+.house-6 { background-image: url('images/dom/dom5.jpg'); }
 
 .hotel-1 { background-image: url('images/hotel/hotel1.jpg'); }
-.hotel-1 { background-image: url('images/hotel/hotel2.jpg'); }
-.hotel-1 { background-image: url('images/hotel/hotel3.jpg'); }
-.hotel-1 { background-image: url('images/hotel/hotel4.jpg'); }
-.hotel-1 { background-image: url('images/hotel/hotel5.jpg'); }
-.hotel-1 { background-image: url('images/hotel/hotel6.jpg'); }
+.hotel-2 { background-image: url('images/hotel/hotel2.jpg'); }
+.hotel-3 { background-image: url('images/hotel/hotel3.jpg'); }
+.hotel-4 { background-image: url('images/hotel/hotel4.jpg'); }
+.hotel-5 { background-image: url('images/hotel/hotel5.jpg'); }
+.hotel-6 { background-image: url('images/hotel/hotel6.jpg'); }
 
 /* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
 @media (max-width: 720px) {
