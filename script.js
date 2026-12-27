@@ -230,6 +230,19 @@ function initHotelSlider() {
   });
 }
 
+// ===== 6. Кнопки «к варианту N» внизу слайдеров =====
+function bindSlideDown() {
+  const cityDown = document.getElementById('cityDown');
+  const houseDown = document.getElementById('houseDown');
+  const hotelDown = document.getElementById('hotelDown');
+
+  if (cityDown) cityDown.addEventListener('click', () => revealHouseGate());
+  if (houseDown) houseDown.addEventListener('click', () => revealHotelGate());
+  if (hotelDown) hotelDown.addEventListener('click', () => revealFinal());
+}
+
+bindSlideDown();
+
 // ===== 6. Разбивка заголовка «Уикенд вдвоём» на буквы =====
 function setupWeekendTyping() {
   const title = document.getElementById('weekendTitle');
