@@ -72,6 +72,7 @@ function revealHouseGate() {
 
 function revealHouse() {
   document.getElementById('screen-house').classList.remove('is-hidden');
+  initHouseSlider();
   armScrollGate('screen-house', () => revealHotelGate());
 }
 
@@ -82,6 +83,7 @@ function revealHotelGate() {
 
 function revealHotel() {
   document.getElementById('screen-hotel').classList.remove('is-hidden');
+  initHotelSlider();
   armScrollGate('screen-hotel', () => revealFinal());
 }
 
@@ -89,25 +91,25 @@ function revealFinal() {
   document.getElementById('gate-final').classList.remove('is-hidden');
 }
 
-// ===== 4. Горизонтальный слайдер городов =====
-function initCitySlider() {
-  if (citySliderInited) return;
-  citySliderInited = true;
+// ===== 4. Универсальный горизонтальный слайдер =====
+function initSlider(config) {
+  const { rootId, prevId, nextId, progressId, prevLabelId, nextLabelId } = config;
 
-  const root = document.getElementById('screen-cities');
-  if (!root) return;
+  const root = document.getElementById(rootId);
+  if (!root || root.dataset.sliderInited === '1') return;
+  root.dataset.sliderInited = '1';
 
   const slides = Array.from(root.querySelectorAll('.slide'));
   if (!slides.length) return;
 
-  const progress = document.getElementById('cityProgress');
-  const prevBtn = document.getElementById('cityPrev');
-  const nextBtn = document.getElementById('cityNext');
-  const prevLabel = document.getElementById('cityPrevLabel');
-  const nextLabel = document.getElementById('cityNextLabel');
+  const progress = progressId ? document.getElementById(progressId) : null;
+  const prevBtn = prevId ? document.getElementById(prevId) : null;
+  const nextBtn = nextId ? document.getElementById(nextId) : null;
+  const prevLabel = prevLabelId ? document.getElementById(prevLabelId) : null;
+  const nextLabel = nextLabelId ? document.getElementById(nextLabelId) : null;
 
-  // Берём названия городов из заголовков слайдов
-  const cityNames = slides.map((s) => {
+  // Названия берём из заголовков слайдов (нужны только если есть подписи)
+  const slideNames = slides.map((s) => {
     const t = s.querySelector('.slide-title');
     return t ? t.textContent.replace(/\s+/g, ' ').trim() : '';
   });
@@ -122,12 +124,11 @@ function initCitySlider() {
       progress.style.setProperty('--progress', `${((current + 1) / slides.length) * 100}%`);
     }
 
-    // Подписи: предыдущий и следующий город (циклически)
     if (prevLabel) {
-      prevLabel.textContent = cityNames[(current - 1 + slides.length) % slides.length];
+      prevLabel.textContent = slideNames[(current - 1 + slides.length) % slides.length];
     }
     if (nextLabel) {
-      nextLabel.textContent = cityNames[(current + 1) % slides.length];
+      nextLabel.textContent = slideNames[(current + 1) % slides.length];
     }
   }
 
@@ -177,7 +178,7 @@ function initCitySlider() {
     }
   }, { passive: true });
 
-  // Клавиатура — только когда города видны
+  // Клавиатура — только когда секция видна
   window.addEventListener('keydown', (e) => {
     if (root.classList.contains('is-hidden')) return;
     if (e.key === 'ArrowRight') next();
@@ -185,4 +186,34 @@ function initCitySlider() {
   });
 
   show(0);
+}
+
+// ===== 5. Инициализация всех слайдеров =====
+function initCitySlider() {
+  initSlider({
+    rootId: 'screen-cities',
+    prevId: 'cityPrev',
+    nextId: 'cityNext',
+    progressId: 'cityProgress',
+    prevLabelId: 'cityPrevLabel',
+    nextLabelId: 'cityNextLabel',
+  });
+}
+
+function initHouseSlider() {
+  initSlider({
+    rootId: 'screen-house',
+    prevId: 'housePrev',
+    nextId: 'houseNext',
+    progressId: 'houseProgress',
+  });
+}
+
+function initHotelSlider() {
+  initSlider({
+    rootId: 'screen-hotel',
+    prevId: 'hotelPrev',
+    nextId: 'hotelNext',
+    progressId: 'hotelProgress',
+  });
 }
